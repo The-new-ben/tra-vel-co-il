@@ -341,6 +341,7 @@ if ( $allow_overnight ) {
 $agent_prompt = $is_surprise
 	? __( 'חופשה אקזוטית לזוג עד 1,000 דולר. לא משנה לאן. הציעו כיוון וסדרו לי תוכנית לבדיקה.', 'tra-vel-v2' )
 	: $experience['prompt'];
+$agent_prompt_placeholder = '';
 if ( $is_ai_planner && $agent_destination && ! $is_surprise ) {
 	$agent_destination_label = isset( $destination_slug_labels[ $agent_destination ] ) ? $destination_slug_labels[ $agent_destination ] : __( 'היעד שבחרתי', 'tra-vel-v2' );
 	$agent_context_parts     = array( $agent_trip_labels[ $agent_trip ] );
@@ -452,8 +453,16 @@ if ( $is_ai_planner ) {
 	if ( isset( $_GET['origin'] ) && is_string( $_GET['origin'] ) ) {
 		$carried_context[] = sprintf( __( 'יציאה מ-%s', 'tra-vel-v2' ), $requested_origin_code );
 	}
+	// Theme 1.44.1: the example sentence is a hint, never a value the traveler
+	// would send. It moves to the placeholder; prompts built from the
+	// traveler's own choices (destination, map point, surprise, trip details)
+	// stay the value.
+	if ( ! $is_surprise && $agent_prompt === $experience['prompt'] ) {
+		$agent_prompt_placeholder = $agent_prompt;
+		$agent_prompt             = '';
+	}
 	if ( $carried_context ) {
-		$agent_prompt .= ' ' . sprintf( __( 'פרטי הנסיעה שכבר נבחרו: %s.', 'tra-vel-v2' ), implode( ', ', $carried_context ) );
+		$agent_prompt = trim( $agent_prompt . ' ' . sprintf( __( 'פרטי הנסיעה שכבר נבחרו: %s.', 'tra-vel-v2' ), implode( ', ', $carried_context ) ) );
 	}
 }
 
@@ -570,7 +579,7 @@ get_header();
 			<?php elseif ( $is_ai_planner ) : ?>
 			<div class="ai-planner-column">
 				<form class="experience-search ai-conversation-entry" action="" method="post" data-ai-conversation-entry data-agent-entry-form>
-					<label class="ai-conversation-prompt"><span><?php echo esc_html( $is_surprise ? __( 'ספרו תקציב, תאריכים ואווירה במשפט אחד', 'tra-vel-v2' ) : __( 'ספרו לנו על החופשה במילים שלכם', 'tra-vel-v2' ) ); ?></span><textarea name="prompt" rows="5" minlength="4" maxlength="4000" autocomplete="off" data-agent-prompt required><?php echo esc_textarea( $agent_prompt ); ?></textarea></label>
+					<label class="ai-conversation-prompt"><span><?php echo esc_html( $is_surprise ? __( 'ספרו תקציב, תאריכים ואווירה במשפט אחד', 'tra-vel-v2' ) : __( 'ספרו לנו על החופשה במילים שלכם', 'tra-vel-v2' ) ); ?></span><textarea name="prompt" rows="5" minlength="4" maxlength="4000" autocomplete="off" data-agent-prompt required<?php echo '' !== $agent_prompt_placeholder ? ' placeholder="' . esc_attr( $agent_prompt_placeholder ) . '"' : ''; ?>><?php echo esc_textarea( $agent_prompt ); ?></textarea></label>
 					<input type="hidden" name="mode" value="<?php echo esc_attr( $is_surprise ? 'surprise' : 'agent' ); ?>">
 					<label class="ai-transcript-confirmation" data-ai-transcript-confirmation hidden><input type="checkbox" data-ai-transcript-confirmed><span><?php esc_html_e( 'בדקתי ואישרתי שזה התמלול שהתכוונתי לשלוח', 'tra-vel-v2' ); ?></span></label>
 					<div class="ai-conversation-actions"><button class="ai-voice-button" type="button" data-ai-voice aria-pressed="false" aria-label="<?php esc_attr_e( 'התחילו להקליט את בקשת החופשה', 'tra-vel-v2' ); ?>"><i data-lucide="mic"></i><span><?php esc_html_e( 'דברו במקום להקליד', 'tra-vel-v2' ); ?></span></button><button class="experience-submit" type="submit" data-agent-submit disabled><span><?php echo esc_html( $is_surprise ? __( 'תפתיעו אותי בתוכנית', 'tra-vel-v2' ) : __( 'סדרו לי תוכנית', 'tra-vel-v2' ) ); ?></span><i data-lucide="sparkles"></i></button></div>

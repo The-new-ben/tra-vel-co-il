@@ -65,6 +65,7 @@ jobs:
           node --test scripts/ci/validate-stay-controller-runtime.cjs
           node scripts/ci/validate-one-click-behavior.mjs
           node scripts/ci/validate-decision-card-behavior.mjs
+          node scripts/ci/validate-demo-price-guard.mjs
           node scripts/ci/validate-public-copy.mjs
           node scripts/ci/validate-discovery-contract.mjs
           node scripts/ci/validate-flight-search-contract.mjs
@@ -94,6 +95,7 @@ jobs:
           php scripts/ci/validate-decision-card-runtime.php
           php scripts/ci/validate-cost-answer-runtime.php
           php scripts/ci/validate-cost-table-runtime.php
+          php scripts/ci/validate-demo-price-runtime.php
           php scripts/ci/validate-commercial-intent-runtime.php
           php scripts/ci/validate-traveler-workspace-runtime.php
           php scripts/ci/validate-supplier-handoff-runtime.php

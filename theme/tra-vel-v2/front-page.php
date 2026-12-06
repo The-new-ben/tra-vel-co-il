@@ -38,7 +38,14 @@ $home_default_country = sanitize_text_field( $home_default_data['country'] ?? ''
 $home_default_label = trim( $home_default_city . ( $home_default_country ? ', ' . $home_default_country : '' ) );
 $home_default_airport = sanitize_text_field( $home_default_data['airport']['code'] ?? '' );
 $home_default_image = sanitize_file_name( $home_default_data['image'] ?? 'earth-blue-marble.jpg' );
-$home_default_price = isset( $home_default_data['deal']['headline_price'] ) ? 'החל מ-$' . number_format_i18n( (float) $home_default_data['deal']['headline_price'], 0 ) : __( 'בחרו תאריכים', 'tra-vel-v2' );
+$home_found_prices = function_exists( 'tra_vel_v2_get_all_destination_prices' ) ? tra_vel_v2_get_all_destination_prices() : array();
+// Theme 1.44.1: the result card shows the same real fare as the default pin
+// (prices.php, Aviasales), or asks for dates. The demo discovery dataset never
+// supplies an amount to this page.
+$home_default_found = isset( $home_found_prices[ $home_default_destination ] ) && is_array( $home_found_prices[ $home_default_destination ] ) ? $home_found_prices[ $home_default_destination ] : null;
+$home_default_price = $home_default_found ? tra_vel_v2_found_price_headline( $home_default_found ) : '';
+$home_default_note  = '' !== $home_default_price ? tra_vel_v2_found_price_scope_note() : __( 'המחיר הסופי מאומת מול הספק לפני התשלום.', 'tra-vel-v2' );
+$home_default_price = '' !== $home_default_price ? $home_default_price : __( 'בחרו תאריכים', 'tra-vel-v2' );
 $home_default_routes = isset( $home_route_sets[ $home_default_destination ] ) && is_array( $home_route_sets[ $home_default_destination ] ) ? $home_route_sets[ $home_default_destination ] : array();
 $home_default_guide = 'bangkok' === $home_default_destination ? $thailand_url : home_url( '/destinations/' );
 $home_editorial_path = TRA_VEL_V2_PATH . '/assets/data/editorial-directory.json';
@@ -49,7 +56,6 @@ foreach ( (array) ( $home_editorial_data['destinations'] ?? array() ) as $editor
 		break;
 	}
 }
-$home_found_prices = function_exists( 'tra_vel_v2_get_all_destination_prices' ) ? tra_vel_v2_get_all_destination_prices() : array();
 $home_now       = current_datetime();
 $home_today     = $home_now->format( 'Y-m-d' );
 $home_departure = $home_now->modify( '+30 days' )->format( 'Y-m-d' );
@@ -100,7 +106,7 @@ $home_return    = $home_now->modify( '+34 days' )->format( 'Y-m-d' );
 							? sprintf( '%1$s, %2$s', $airport_code, tra_vel_v2_found_price_headline( $found_price ) )
 							: '';
 						?>
-						<button class="price-pin pin-<?php echo esc_attr( $destination_id ); ?><?php echo $is_default_destination ? ' is-active' : ''; ?>" data-destination="<?php echo esc_attr( $destination_id ); ?>" data-latitude="<?php echo esc_attr( $latitude ); ?>" data-longitude="<?php echo esc_attr( $longitude ); ?>"<?php echo $found_price_tag ? ' data-found-price="' . esc_attr( $found_price_tag ) . '"' : ''; ?><?php echo ( $found_price_tag && ! empty( $found_price['deep_link'] ) ) ? ' data-book-link="' . esc_url( $found_price['deep_link'] ) . '"' : ''; ?><?php echo $pin_label ? ' aria-label="' . esc_attr( $pin_label ) . '"' : ''; ?> aria-pressed="<?php echo $is_default_destination ? 'true' : 'false'; ?>" type="button"><bdi dir="ltr"><?php echo esc_html( $airport_code ); ?></bdi></button>
+						<button class="price-pin pin-<?php echo esc_attr( $destination_id ); ?><?php echo $is_default_destination ? ' is-active' : ''; ?>" data-destination="<?php echo esc_attr( $destination_id ); ?>" data-latitude="<?php echo esc_attr( $latitude ); ?>" data-longitude="<?php echo esc_attr( $longitude ); ?>"<?php echo $found_price_tag ? ' data-found-price="' . esc_attr( $found_price_tag ) . '"' : ''; ?><?php echo ( $found_price_tag && ! empty( $found_price['deep_link'] ) ) ? ' data-book-link="' . esc_url( $found_price['deep_link'] ) . '"' : ''; ?><?php echo tra_vel_v2_found_price_pin_attributes( $found_price ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every attribute is escaped by the helper. ?><?php echo $pin_label ? ' aria-label="' . esc_attr( $pin_label ) . '"' : ''; ?> aria-pressed="<?php echo $is_default_destination ? 'true' : 'false'; ?>" type="button"><bdi dir="ltr"><?php echo esc_html( $airport_code ); ?></bdi></button>
 					<?php endforeach; ?>
 					<?php foreach ( $home_exploration_hubs as $exploration_hub ) :
 						$hub_id        = sanitize_key( $exploration_hub['id'] ?? '' );
@@ -148,12 +154,11 @@ $home_return    = $home_now->modify( '+34 days' )->format( 'Y-m-d' );
 					<div class="dive-chip-row" data-dive-chips role="list" aria-label="<?php esc_attr_e( 'חלקי החופשה לנקודה שנבחרה', 'tra-vel-v2' ); ?>" hidden></div>
 					<div class="dive-board" data-dive-board hidden></div>
 					<div class="dive-nearby" data-dive-nearby hidden></div>
-					<p class="dive-footnote" data-dive-footnote hidden><?php esc_html_e( 'המחירים להמחשה; המחיר הסופי מאומת לפני התשלום.', 'tra-vel-v2' ); ?></p>
 					<span class="sr-only" data-dive-live role="status" aria-live="polite" aria-atomic="true"></span>
 				</section>
 				<article class="map-result" id="home-selection-details" data-map-result>
 					<img class="map-result-image" data-result-image src="<?php echo esc_url( tra_vel_v2_asset_uri( 'images/' . $home_default_image ) ); ?>" alt="<?php echo esc_attr( $home_default_label ); ?>">
-					<div class="map-result-body"><div class="result-top"><div><small data-result-context><?php echo esc_html( $home_default_context ); ?></small><h3 data-result-city><?php echo esc_html( $home_default_label ); ?></h3></div><button class="save-button" type="button" aria-label="<?php esc_attr_e( 'שמירה', 'tra-vel-v2' ); ?>"><i data-lucide="heart"></i></button></div><div class="result-tags" data-result-tags><?php foreach ( array_slice( (array) ( $home_default_data['tags'] ?? array() ), 0, 3 ) as $tag ) : ?><span><?php echo esc_html( $tag ); ?></span><?php endforeach; ?></div><div class="result-price"><div><small><?php esc_html_e( 'מחיר לתכנון לאדם', 'tra-vel-v2' ); ?></small><strong data-result-price><?php echo esc_html( $home_default_price ); ?></strong></div><p data-result-note><?php esc_html_e( 'המחיר הסופי מאומת מול הספק לפני התשלום.', 'tra-vel-v2' ); ?></p></div>
+					<div class="map-result-body"><div class="result-top"><div><small data-result-context><?php echo esc_html( $home_default_context ); ?></small><h3 data-result-city><?php echo esc_html( $home_default_label ); ?></h3></div><button class="save-button" type="button" aria-label="<?php esc_attr_e( 'שמירה', 'tra-vel-v2' ); ?>"><i data-lucide="heart"></i></button></div><div class="result-tags" data-result-tags><?php foreach ( array_slice( (array) ( $home_default_data['tags'] ?? array() ), 0, 3 ) as $tag ) : ?><span><?php echo esc_html( $tag ); ?></span><?php endforeach; ?></div><div class="result-price"><div><small><?php esc_html_e( 'מחיר לתכנון לאדם', 'tra-vel-v2' ); ?></small><strong data-result-price><?php echo esc_html( $home_default_price ); ?></strong></div><p data-result-note><?php echo esc_html( $home_default_note ); ?></p></div>
 					<div class="home-plan-360" data-home-plan data-destination="<?php echo esc_attr( $home_default_destination ); ?>"><div><span><?php esc_html_e( 'כל החופשה במקום אחד', 'tra-vel-v2' ); ?></span><strong data-home-plan-summary><?php echo esc_html( sprintf( __( 'פתחו וערכו כל חלק בתכנון החופשה ל%s.', 'tra-vel-v2' ), $home_default_city ) ); ?></strong></div>
 						<ul class="home-plan-modules" data-home-plan-components aria-label="<?php esc_attr_e( 'שמונה רכיבים לעריכת החופשה', 'tra-vel-v2' ); ?>">
 							<li data-home-plan-record="flights"><a data-home-plan-component="flights" data-home-plan-flight href="<?php echo esc_url( add_query_arg( 'destination', $home_default_airport, home_url( '/flights/' ) ) ); ?>"><i data-lucide="plane-takeoff"></i><span><b><?php esc_html_e( 'טיסות וכבודה', 'tra-vel-v2' ); ?></b><small><?php esc_html_e( 'השוו מסלולים, כבודה ועלות מלאה', 'tra-vel-v2' ); ?></small></span><em><?php esc_html_e( 'עריכה', 'tra-vel-v2' ); ?></em></a></li>
