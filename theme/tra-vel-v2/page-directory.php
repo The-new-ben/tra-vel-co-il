@@ -98,6 +98,29 @@ get_header();
 		<div class="directory-empty" data-directory-empty hidden><i data-lucide="search-x"></i><h3><?php esc_html_e( 'לא מצאנו התאמה מדויקת', 'tra-vel-v2' ); ?></h3><p><?php esc_html_e( 'נסו אזור אחר או פתחו את המפה כדי לגלות יעד לפי זמן ותקציב.', 'tra-vel-v2' ); ?></p><a href="<?php echo esc_url( home_url( '/travel-map/' ) ); ?>"><?php esc_html_e( 'למפת החופשות', 'tra-vel-v2' ); ?></a></div>
 	</section>
 
+	<?php
+	$style_guides = array();
+	if ( $is_guides && function_exists( 'tra_vel_v2_pillar_configs' ) && function_exists( 'tra_vel_v2_pillar_page_is_publishable' ) ) {
+		foreach ( tra_vel_v2_pillar_configs() as $style_kind => $style_config ) {
+			$style_page = get_page_by_path( $style_kind, OBJECT, 'page' );
+			if ( ! $style_page || 'publish' !== $style_page->post_status || ! tra_vel_v2_pillar_page_is_publishable( $style_page->ID ) ) {
+				continue;
+			}
+			$style_guides[] = array(
+				'url'   => get_permalink( $style_page ),
+				'icon'  => (string) ( $style_config['icon'] ?? 'compass' ),
+				'label' => (string) ( $style_config['eyebrow'] ?? '' ),
+				'note'  => (string) ( $style_config['board_title'] ?? '' ),
+			);
+		}
+	}
+	?>
+	<?php if ( $style_guides ) : ?>
+	<section class="directory-next directory-styles page-width" data-directory-styles><div><span class="eyebrow"><?php esc_html_e( 'מדריכים לפי סוג חופשה', 'tra-vel-v2' ); ?></span><h2><?php esc_html_e( 'צלילה, שיט, משפחה או כנס?', 'tra-vel-v2' ); ?></h2></div><div>
+		<?php foreach ( $style_guides as $style_guide ) : ?><a href="<?php echo esc_url( $style_guide['url'] ); ?>"><i data-lucide="<?php echo esc_attr( $style_guide['icon'] ); ?>"></i><span><strong><?php echo esc_html( $style_guide['label'] ); ?></strong><?php echo esc_html( $style_guide['note'] ); ?></span></a><?php endforeach; ?>
+	</div></section>
+	<?php endif; ?>
+
 	<?php if ( $is_guides ) : ?>
 	<section class="directory-standard"><div class="page-width directory-standard-grid"><div><span class="eyebrow"><?php esc_html_e( 'מה תמצאו בכל מדריך', 'tra-vel-v2' ); ?></span><h2><?php esc_html_e( 'תשובה שימושית לפני כל החלטה.', 'tra-vel-v2' ); ?></h2><p><?php esc_html_e( 'כל מדריך מציג מקורות, תאריך בדיקה, חלופות, טבלאות החלטה וקישורים ישירים למפה ולשלב הבא.', 'tra-vel-v2' ); ?></p></div><div class="directory-standard-list"><span><i data-lucide="list-checks"></i><strong>✓</strong><?php esc_html_e( 'צעדים שאפשר לבצע', 'tra-vel-v2' ); ?></span><span><i data-lucide="database"></i><strong>✓</strong><?php esc_html_e( 'קישורים למקורות רשמיים', 'tra-vel-v2' ); ?></span><span><i data-lucide="badge-check"></i><strong>✓</strong><?php esc_html_e( 'תאריך ושיטת בדיקה', 'tra-vel-v2' ); ?></span></div></div></section>
 	<?php else : ?>
