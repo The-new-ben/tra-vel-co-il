@@ -764,6 +764,7 @@ get_header();
 			<div class="insurance-policy-note"><i data-lucide="file-check-2"></i><div><strong data-insurance-policy-title><?php esc_html_e( 'לפני שבוחרים ביטוח', 'tra-vel-v2' ); ?></strong><span data-insurance-policy-note><?php esc_html_e( 'קראו את נוסח הפוליסה, דף פרטי הביטוח, רשימת ההרחבות, החריגים ותהליך התביעה של המבטח. המידע כאן אינו מחליף אותם.', 'tra-vel-v2' ); ?></span></div></div>
 		</div>
 	</section>
+	<?php tra_vel_v2_insurance_facts_render(); // Sourced, dated facts (inc/insurance-facts.php); renders nothing when no fact may print. ?>
 	<?php endif; ?>
 	<?php if ( $is_hotels ) : ?>
 	<section class="section" id="hotel-cost-comparison"><div class="page-width">
