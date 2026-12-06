@@ -833,6 +833,9 @@ for (const marker of ['data-directory-styles', 'tra_vel_v2_pillar_configs()', 't
   for (const marker of ["'insurance' === ( $context['vertical'] ?? '' )", 'שלום, יש לי שאלה על המידע בעמוד ביטוח הנסיעות של Tra-Vel.', 'אשמח להבין מה לבדוק בפוליסה לפני שאני פונה למבטח.']) {
     if (!whatsappProvider.includes(marker)) failures.push(`WhatsApp insurance message is missing ${marker}.`);
   }
+  // Theme 1.44.5: the next-step card sits inside dark sections; its heading must not inherit white text on the white card.
+  const nextStepCss = readFileSync(join(themeRoot, 'assets/css/app.css'), 'utf8');
+  if (!nextStepCss.includes('.commerce-next-step-card h3 { margin: 0; color: var(--ink);')) failures.push('The next-step card heading must set its own dark color (it was white on white).');
   const insuranceFactsSource = readFileSync(join(themeRoot, 'inc/insurance-facts.php'), 'utf8');
   for (const marker of ["function tra_vel_v2_insurance_public_title()", "is_page( 'travel-insurance' )", "add_filter( 'wpseo_title', 'tra_vel_v2_insurance_plugin_title', 30 );", "add_filter( 'document_title_parts', 'tra_vel_v2_insurance_document_title_parts', 20 );"]) {
     if (!insuranceFactsSource.includes(marker)) failures.push(`Insurance page title filter is missing ${marker}.`);
