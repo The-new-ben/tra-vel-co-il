@@ -812,6 +812,11 @@ for (const marker of ['data-directory-root', 'data-directory-filter', 'data-dire
 for (const marker of ['supporting_guides', 'array_merge( $earth_destinations, $supporting_guides )', '$orbit_destinations = $earth_destinations;', 'foreach ( $orbit_destinations as $destination )']) {
   if (!directoryPage.includes(marker)) failures.push(`Nested guide directory foundation is missing ${marker}.`);
 }
+// Theme 1.44.2: /guides/ links every published travel-style pillar (diving, cruises, family-tools, conventions),
+// so those pages are no longer orphans. Only pages that exist, are published and pass the pillar gate get a link.
+for (const marker of ['data-directory-styles', 'tra_vel_v2_pillar_configs()', 'tra_vel_v2_pillar_page_is_publishable( $style_page->ID )', "'publish' !== $style_page->post_status"]) {
+  if (!directoryPage.includes(marker)) failures.push(`Guides travel-style links are missing ${marker}.`);
+}
 
 const guideRuntimeSource = readFileSync(join(themeRoot, 'inc/guides.php'), 'utf8');
 if (!guideRuntimeSource.includes("'_tra_vel_publication_status'") || !guideRuntimeSource.includes('tra_vel_v2_sanitize_publication_status')) failures.push('Guide publication status is not registered and exposed to the runtime contract.');
