@@ -174,7 +174,7 @@ foreach ( (array) ( $data['sections'] ?? array() ) as $section ) {
 			$fact_count++;
 			$problems = tra_vel_v2_insurance_facts_fact_problems( $fact, $sources, $kind );
 			check( ! $problems, 'Fact ' . ( $fact['id'] ?? 'unknown' ) . ' is invalid: ' . implode( '; ', $problems ) );
-			check( '2026-12-06' === ( $fact['checkedAt'] ?? '' ), 'Fact ' . ( $fact['id'] ?? 'unknown' ) . ' must carry the check date of the research file, 2026-12-06.' );
+			check( in_array( $fact['checkedAt'] ?? '', array( '2026-12-06', '2026-12-07' ), true ), 'Fact ' . ( $fact['id'] ?? 'unknown' ) . ' must carry a check date of the research file, 2026-12-06 (or 2026-12-07 for the Cal and Meuhedet rows).' );
 		}
 	}
 }
@@ -292,7 +292,8 @@ foreach ( array( 'isracard', 'isracard-agency', 'leumi', 'max', 'clalit-members'
 check( (bool) preg_match( '#<tr data-insurance-fact="max">.*?<td class="insurance-facts-text">(.*?)</td>#s', $html, $max_row ), 'The Max row must render its text cell.' );
 check( isset( $max_row[1] ) && ! preg_match( '/\d/', visible_text( $max_row[1] ) ), 'The Max row must print no digits.' );
 check( (bool) preg_match( '#<tr data-insurance-fact="clalit-discharged">(.*?)</tr>#s', $html, $clalit_row ) && false === strpos( visible_text( $clalit_row[1] ), 'כולל ביטול' ), 'The Clalit discharged soldiers row must not claim that cancellation is included.' );
-check( false !== strpos( $html, 'data-insurance-note="not-read"' ) && false !== strpos( $html, 'כאל ומאוחדת' ), 'Cal and Meuhedet must be named as not read.' );
+check( false === strpos( $html, 'data-insurance-note="not-read"' ), 'Cal and Meuhedet were read on 7.12.2026; the not-read note must be gone.' );
+check( false !== strpos( $html, 'כאל' ) && false !== strpos( $html, 'פירסט קלאס' ) && false !== strpos( $html, 'מאוחדת' ) && false !== strpos( $html, 'ההנחה לא חלה על עובדי מאוחדת' ), 'The Cal and Meuhedet free days rows must render.' );
 
 // Insurer policy table.
 foreach ( array( 'harel', 'migdal', 'phoenix', 'menora', 'aig', 'direct', 'passportcard', 'clal' ) as $row_id ) {
@@ -349,14 +350,18 @@ foreach ( $scrolls[1] as $caption_id ) {
 // ---------------------------------------------------------------------------
 $test_now = strtotime( '2026-12-06 00:00:00 UTC' ) + 90 * DAY_IN_SECONDS;
 check( '' !== render_block(), 'Facts exactly ninety days old must still render.' );
+// Each fact expires on its own date: 91 days after 6.12 the rows read that day are gone, the rows read on 7.12 remain.
 $test_now   = strtotime( '2026-12-06 00:00:00 UTC' ) + 91 * DAY_IN_SECONDS;
+$mixed_html = render_block();
+check( false !== strpos( $mixed_html, 'פירסט קלאס' ) && false === strpos( $mixed_html, 'מיועדת לבעל הכרטיס בלבד' ), 'A fact expires on its own check date: the 7.12 rows stay, the 6.12 rows go.' );
+$test_now   = strtotime( '2026-12-07 00:00:00 UTC' ) + 91 * DAY_IN_SECONDS;
 $stale_html = render_block();
 check( '' === $stale_html, 'Ninety one days after the check no fact, heading or table may render.' );
 check( array() === fact_units( $stale_html ), 'A stale copy must render no fact rows.' );
 
 // A stale copy of the data file itself, read on the day after the check.
 $test_now = strtotime( '2026-12-07 09:00:00 UTC' );
-$stale    = str_replace( '"checkedAt": "2026-12-06"', '"checkedAt": "2026-08-01"', $data_raw );
+$stale    = str_replace( array( '"checkedAt": "2026-12-06"', '"checkedAt": "2026-12-07"' ), '"checkedAt": "2026-08-01"', $data_raw );
 check( $stale !== $data_raw, 'The stale fixture must really change the check dates.' );
 $fixture_path = use_fixture( $stale );
 $stale_copy   = render_block();
