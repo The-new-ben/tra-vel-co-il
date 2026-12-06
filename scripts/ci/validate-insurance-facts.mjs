@@ -171,7 +171,7 @@ const max = byId.get('max');
 check(Boolean(max), 'The Max row must exist.');
 check(max?.wordsOnly === true, 'The Max row must be marked words only.');
 check(max && ![max.label, max.text, max.note].filter(Boolean).some(text => digit.test(text)), 'The Max row must contain no digits.');
-for (const id of ['isracard', 'isracard-agency', 'leumi', 'clalit-members', 'clalit-discharged', 'maccabi', 'leumit']) {
+for (const id of ['isracard', 'isracard-agency', 'leumi', 'cal', 'clalit-members', 'clalit-discharged', 'maccabi', 'leumit', 'meuhedet']) {
   check(byId.has(id), `Free days row ${id} must exist.`);
 }
 check(!/כולל ביטול|כולל כיסוי ביטול/u.test(String(byId.get('clalit-discharged')?.text || '')), 'The Clalit discharged soldiers row must not claim cancellation is included.');
