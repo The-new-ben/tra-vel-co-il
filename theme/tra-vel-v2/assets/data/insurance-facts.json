@@ -1,0 +1,538 @@
+{
+  "schema": "tra-vel-insurance-facts",
+  "schemaVersion": 1,
+  "maxAgeDays": 90,
+  "law": "Every fact here was read from the named official source on checkedAt and is printed with a link to that source and the check date. A fact whose source is not in the registry, or whose checkedAt is older than maxAgeDays, is not rendered; when nothing is left, the block renders nothing. Facts come only from research/2026-12-06-abc/insurance/FACTS-2026-12-06.md. No prices, no ranking of our own, no affiliate links. A fact marked wordsOnly prints no digits. Headings, intros, notes, captions and column names print no digits; only the service index caption does, and it carries its own source link and check date.",
+  "sources": {
+    "circular-2016-1-26": {
+      "label": "חוזר ביטוח 2016-1-26",
+      "publisher": "רשות שוק ההון, ביטוח וחיסכון",
+      "url": "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/regulation-1035/he/regulation_h_2016-1-26%20%281%29.pdf"
+    },
+    "service-index-2025": {
+      "label": "מדד השירות 2025",
+      "publisher": "רשות שוק ההון, ביטוח וחיסכון",
+      "url": "https://www.gov.il/BlobFolder/generalpage/service_index_all/he/%D7%9E%D7%A6%D7%92%D7%AA%20%D7%9E%D7%93%D7%93%20%D7%A9%D7%99%D7%A8%D7%95%D7%AA%202025.pdf"
+    },
+    "aviation-law-2012": {
+      "label": "חוק שירותי תעופה, נוסח רשמי ברשומות",
+      "publisher": "הכנסת",
+      "url": "https://fs.knesset.gov.il/18/law/18_lsr_301013.pdf"
+    },
+    "aviation-law-amendment-2025": {
+      "label": "תיקון חרבות ברזל, נוסח רשמי ברשומות",
+      "publisher": "הכנסת",
+      "url": "https://fs.knesset.gov.il/25/law/25_lsr_5694585.pdf"
+    },
+    "aviation-law-consolidated": {
+      "label": "החוק בנוסח משולב, לא רשמי",
+      "publisher": "ויקיטקסט",
+      "url": "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99_%D7%AA%D7%A2%D7%95%D7%A4%D7%94_(%D7%A4%D7%99%D7%A6%D7%95%D7%99_%D7%95%D7%A1%D7%99%D7%95%D7%A2_%D7%91%D7%A9%D7%9C_%D7%91%D7%99%D7%98%D7%95%D7%9C_%D7%98%D7%99%D7%A1%D7%94_%D7%90%D7%95_%D7%A9%D7%99%D7%A0%D7%95%D7%99_%D7%91%D7%AA%D7%A0%D7%90%D7%99%D7%94)"
+    },
+    "isracard-travel": {
+      "label": "עמוד ביטוח הנסיעות של ישראכרט",
+      "publisher": "ישראכרט",
+      "url": "https://www.isracard.co.il/insurance/abroad-insurance/private"
+    },
+    "aig-leumi": {
+      "label": "עמוד AIG ללקוחות בנק לאומי",
+      "publisher": "AIG",
+      "url": "https://www.aig.co.il/travel-insurance/leumi/"
+    },
+    "aig-max": {
+      "label": "עמוד AIG ללקוחות מקס",
+      "publisher": "AIG",
+      "url": "https://www.aig.co.il/travel-insurance/max/"
+    },
+    "clalit-hul": {
+      "label": "עמוד כללית חו\"ל",
+      "publisher": "כללית",
+      "url": "https://travel.clalit.co.il/turist-information/clalit-hul/pages/clalithul.aspx"
+    },
+    "clalit-discharged": {
+      "label": "עמוד הזכאויות וההנחות של כללית חו\"ל",
+      "publisher": "כללית",
+      "url": "https://travel.clalit.co.il/EligibilityAndDiscounts/pages/discount.aspx"
+    },
+    "maccabi-travel": {
+      "label": "עמוד ביטוח הנסיעות של מכבי",
+      "publisher": "מכבי",
+      "url": "https://www.maccabi4u.co.il/insurance-plans/overseas-insurance/travel_insurance/"
+    },
+    "leumit-travel": {
+      "label": "עמוד ביטוח הנסיעות של לאומית",
+      "publisher": "לאומית",
+      "url": "https://www.leumit.co.il/insurance-policies/travel-insurance/"
+    },
+    "harel-travel": {
+      "label": "ביטוח נסיעות בהראל",
+      "publisher": "הראל",
+      "url": "https://www.harel-group.co.il/insurance/travel"
+    },
+    "migdal-travel": {
+      "label": "ביטוח נסיעות במגדל",
+      "publisher": "מגדל",
+      "url": "https://www.migdal.co.il/product-lobby/travel-insurance"
+    },
+    "phoenix-travel": {
+      "label": "ביטוח נסיעות בהפניקס",
+      "publisher": "הפניקס",
+      "url": "https://www.fnx.co.il/travel-insurance/"
+    },
+    "menora-travel": {
+      "label": "ביטוח נסיעות במנורה מבטחים",
+      "publisher": "מנורה מבטחים",
+      "url": "https://www.menoramivt.co.il/travel-insurance"
+    },
+    "aig-travel": {
+      "label": "ביטוח נסיעות ב-AIG",
+      "publisher": "AIG",
+      "url": "https://www.aig.co.il/travel-insurance/"
+    },
+    "direct-travel": {
+      "label": "ביטוח נסיעות בביטוח ישיר",
+      "publisher": "ביטוח ישיר",
+      "url": "https://www.555.co.il/travel-insurance/"
+    },
+    "passportcard-travel": {
+      "label": "ביטוח נסיעות ב-PassportCard",
+      "publisher": "PassportCard",
+      "url": "https://www.passportcard.co.il/travel-insurance/"
+    },
+    "clal-travel": {
+      "label": "ביטוח נסיעות בכלל",
+      "publisher": "כלל",
+      "url": "https://www.clalbit.co.il/travelingisurance/"
+    }
+  },
+  "sections": [
+    {
+      "id": "basic-cover",
+      "heading": "מה כולל ביטוח נסיעות בסיסי",
+      "intro": "חוזר של רשות שוק ההון קובע ממה מורכב ביטוח נסיעות לחו\"ל: \"רובד ביטוחי ראשון\", והרחבות שחברת ביטוח רשאית להציע. על הרובד הראשון כתוב בחוזר: \"רובד ביטוחי ראשון יכלול את סוגי הכיסויים הבאים בלבד\".",
+      "blocks": [
+        {
+          "kind": "table",
+          "id": "first-layer",
+          "caption": "הרובד הביטוחי הראשון, כפי שהחוזר מפרט אותו",
+          "columns": ["כיסוי", "מה כלול", "מעמד", "מקור ותאריך"],
+          "facts": [
+            {
+              "id": "medical-expenses",
+              "label": "הוצאות רפואיות",
+              "text": "אשפוז, טיפול שלא בעת אשפוז, פינוי לבית חולים, הטסה רפואית לישראל, תרופות, טיפול חירום בשיניים.",
+              "tag": "first-layer",
+              "source": "circular-2016-1-26",
+              "locator": "סעיף 2(ב)(ב)(1)(א)",
+              "checkedAt": "2026-12-06"
+            },
+            {
+              "id": "third-party",
+              "label": "חבות כלפי צד שלישי",
+              "text": "כלולה, אלא אם המבוטח ביקש אחרת.",
+              "tag": "first-layer",
+              "source": "circular-2016-1-26",
+              "locator": "סעיף 2(ב)(ב)(1)(ב)",
+              "checkedAt": "2026-12-06"
+            },
+            {
+              "id": "special-expenses",
+              "label": "הוצאות מיוחדות",
+              "text": "הטסת מלווה, הארכת שהות, העברת גופה, והיריון עד שבוע 12 שאובחן לראשונה בחו\"ל.",
+              "tag": "first-layer",
+              "source": "circular-2016-1-26",
+              "locator": "סעיף 2(ב)(ב)(1)(ג)",
+              "checkedAt": "2026-12-06"
+            },
+            {
+              "id": "search-rescue",
+              "label": "איתור וחילוץ",
+              "text": "רק \"במדינות שבהן ניתן להפעיל כיסוי זה\", ואלא אם המבוטח ביקש אחרת.",
+              "tag": "first-layer",
+              "source": "circular-2016-1-26",
+              "locator": "סעיף 2(ב)(ב)(1)(ד)",
+              "checkedAt": "2026-12-06"
+            }
+          ]
+        },
+        {
+          "kind": "items",
+          "id": "extensions",
+          "fact": {
+            "id": "permitted-extensions",
+            "label": "ההרחבות שהחוזר מתיר",
+            "text": "מעבר לרובד הראשון, חברת ביטוח \"רשאית להציע את הרחבות אלה\":",
+            "tag": "extension",
+            "items": [
+              "ביטול נסיעה",
+              "קיצור נסיעה",
+              "הריון",
+              "החמרה של מצב בריאותי קיים",
+              "ספורט חורף",
+              "ספורט אתגרי",
+              "כבודה (כולל דברי ערך)",
+              "מחשב נייד או טאבלט",
+              "אופניים",
+              "טלפון סלולארי",
+              "הרחבה פרטנית נוספת שביקשה חברת ביטוח ואושרה על ידי הממונה"
+            ],
+            "source": "circular-2016-1-26",
+            "locator": "סעיף 2(ב)(ב)(2)",
+            "checkedAt": "2026-12-06"
+          }
+        },
+        {
+          "kind": "list",
+          "id": "consumer-rules",
+          "title": "מה עוד קובע החוזר",
+          "facts": [
+            {
+              "id": "prior-condition",
+              "label": "מצב רפואי קודם",
+              "text": "מחלה שבגללה המבוטח היה בטיפול או בהשגחה \"בעת צאתו לחוץ לארץ או במשך ששת החדשים שקדמו לצאתו\".",
+              "source": "circular-2016-1-26",
+              "locator": "סעיף 2(א)(ב)",
+              "checkedAt": "2026-12-06"
+            },
+            {
+              "id": "cancel-from-sale",
+              "label": "ממתי חלה הרחבת ביטול וקיצור נסיעה",
+              "text": "הזכאות \"תחל ממועד מכירת הכיסוי ולא ממועד מאוחר יותר\".",
+              "source": "circular-2016-1-26",
+              "locator": "סעיף 2(ב)(ג)(1)(ב)(1)(ה)",
+              "checkedAt": "2026-12-06"
+            },
+            {
+              "id": "nuclear-family",
+              "label": "בני המשפחה הגרעינית",
+              "text": "בביטול או בקיצור נסיעה \"יהיו זכאים לתגמולי ביטוח גם יתר בני המשפחה הגרעינית\", רק אם ההרחבה נרכשה לכל אחד מבני המשפחה. משפחה גרעינית היא \"בן או בת זוג של מבוטח וילדי כל אחד מהם\".",
+              "source": "circular-2016-1-26",
+              "locator": "סעיף 2(ב)(ג)(1)(ב)(1)(א) וההגדרות בסעיף 2(א)",
+              "checkedAt": "2026-12-06"
+            },
+            {
+              "id": "reservists",
+              "label": "מילואים",
+              "text": "הרחבת ביטול וקיצור נסיעה מכסה גם \"מבוטח שנמצא בשירות מילואים מכוח סעיפים 8 או 9 לחוק שירות המילואים\".",
+              "source": "circular-2016-1-26",
+              "locator": "סעיף 2(ב)(ג)(1)(ב)(1)(ב)",
+              "checkedAt": "2026-12-06"
+            },
+            {
+              "id": "extend-period",
+              "label": "הארכת תקופת הביטוח",
+              "text": "ההארכה ניתנת \"ללא בחינה מחודשת של מצב רפואי קודם, ללא תקופת אכשרה\", בכיסוי ובמחיר דומים לפוליסה שמשווקת באותה עת, ובלי להתנות אותה בחתימה על ויתור תביעות. מי שמבקש הארכה אחרי תום התקופה, ההארכה מתחילה ממועד הבקשה.",
+              "source": "circular-2016-1-26",
+              "locator": "סעיף 2(ד), סעיף 4.1.8(א)(1) ו-(2)",
+              "checkedAt": "2026-12-06"
+            },
+            {
+              "id": "online-purchase",
+              "label": "רכישה באינטרנט",
+              "text": "ברכישה באינטרנט החוזר דורש שהמבוטח \"השיב על השאלה האם הוא עונה להגדרת מצב רפואי קודם\".",
+              "source": "circular-2016-1-26",
+              "locator": "סעיף 2(ג), סעיף 3.1.8(א)(2)",
+              "checkedAt": "2026-12-06"
+            }
+          ]
+        },
+        {
+          "kind": "list",
+          "id": "circular-scope",
+          "title": "על החוזר",
+          "facts": [
+            {
+              "id": "circular-date",
+              "label": "תאריך ותחולה",
+              "text": "חוזר ביטוח 2016-1-26 מיום 1.1.2017 מתקן את החוזר המאוחד בנושא ביטוח נסיעות לחו\"ל. הוא חל על פוליסות \"שיימכרו או שיחודשו החל ביום 3 בספטמבר 2017\".",
+              "source": "circular-2016-1-26",
+              "locator": "עמוד 1 וסעיף 3",
+              "printedDate": "2017-01-01",
+              "checkedAt": "2026-12-06"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "id": "circular-as-published",
+          "text": "הנוסח כאן הוא של החוזר כפי שפורסם. ייתכן שהחוזר המאוחד עודכן מאז; תיקונים מאוחרים יותר לא בדקנו."
+        }
+      ]
+    },
+    {
+      "id": "free-days",
+      "heading": "ביטוח נסיעות חינם בכרטיס אשראי ובקופת חולים",
+      "intro": "מה שכל גוף מפרסם בעמוד שלו על ימי ביטוח חינם. אין כאן דירוג. התנאים המלאים נמצאים בקישור שבכל שורה.",
+      "blocks": [
+        {
+          "kind": "table",
+          "id": "free-days-table",
+          "caption": "ימי ביטוח חינם, לפי מה שכל גוף מפרסם",
+          "columns": ["מי", "מה מפורסם", "מקור ותאריך"],
+          "facts": [
+            {
+              "id": "isracard",
+              "label": "ישראכרט",
+              "text": "5 ימי ביטוח חינם על הכיסוי הבסיסי (הוצאות רפואיות) ועל כבודה. ההטבה \"מיועדת לבעל הכרטיס בלבד\", בתנאי שרוכשים פוליסה ב-AIG לכל תקופת הנסיעה.",
+              "source": "isracard-travel",
+              "checkedAt": "2026-12-06"
+            },
+            {
+              "id": "isracard-agency",
+              "label": "ישראכרט ביטוח (סוכנות)",
+              "text": "\"עד 14 ימי הרחבה לכל המבוטחים בפוליסה\": כבודה, חילוץ והצלה וספורט אתגרי, ברכישה לכל תקופת הנסיעה. ההטבה לרוכשים ביטוח עד 31.12.2026.",
+              "source": "isracard-travel",
+              "checkedAt": "2026-12-06"
+            },
+            {
+              "id": "leumi",
+              "label": "בנק לאומי",
+              "text": "\"5 ימי ביטוח חינם על הכיסוי הרפואי ברובד הראשי\", \"למחזיקי כרטיסי אשראי לאומי בלבד\". לפי תקנון ההטבה מיום 15.1.2020: גיל 18 עד 80, חשבון פעיל בלאומי, ורכישה ב-AIG לכל הנסיעה.",
+              "source": "aig-leumi",
+              "checkedAt": "2026-12-06"
+            },
+            {
+              "id": "max",
+              "label": "מקס",
+              "text": "AIG מפרסמת באתר שלה הטבה של ימי ביטוח חינם ללקוחות מקס. קובץ התנאים שמקושר שם ישן, ולא הצלחנו לאמת את ההטבה באתר של מקס עצמה. בדקו מול מקס לפני שסומכים עליה.",
+              "wordsOnly": true,
+              "source": "aig-max",
+              "checkedAt": "2026-12-06"
+            },
+            {
+              "id": "clalit-members",
+              "label": "כללית",
+              "text": "לא מצאנו בעמוד ימי ביטוח חינם כלליים לחברים. המבטח: כלל חברה לביטוח.",
+              "wordsOnly": true,
+              "source": "clalit-hul",
+              "checkedAt": "2026-12-06"
+            },
+            {
+              "id": "clalit-discharged",
+              "label": "כללית: חיילים משוחררים",
+              "text": "\"עד שלושה חודשי ביטוח (90 יום) חינם\", פעם אחת ולנסיעה אחת, עד 24 חודשים מהשחרור ועד גיל 24 כולל, אחרי שאלון רפואי ואישור המבטח. מה בדיוק כלול: העמוד לא עקבי לגבי ביטול וקיצור נסיעה, ולכן בדקו מול כללית.",
+              "source": "clalit-discharged",
+              "checkedAt": "2026-12-06"
+            },
+            {
+              "id": "maccabi",
+              "label": "מכבי",
+              "text": "לא מצאנו ימי ביטוח חינם כלליים לחברים. חיילים משוחררים: עד 90 יום חינם על הרובד הבסיסי בלבד, בלי חילוץ, צד שלישי, ביטול וקיצור, מטען, ספורט והיריון. פעם אחת, עד גיל 24 ועד 18 חודשים מהשחרור, אחרי חיתום. המבטח: מגדל.",
+              "source": "maccabi-travel",
+              "checkedAt": "2026-12-06"
+            },
+            {
+              "id": "leumit",
+              "label": "לאומית",
+              "text": "לא מצאנו ימי ביטוח חינם כלליים לחברים. חיילים משוחררים ומסיימי שירות לאומי של 9 חודשים לפחות: 3 חודשים חינם על הכיסוי הבסיסי, וההרחבות בתשלום. עד 18 חודשים מהשחרור או מסיום השירות, ולא מותנה בשב\"ן. המבטח: כלל.",
+              "source": "leumit-travel",
+              "checkedAt": "2026-12-06"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "id": "funds-differ",
+          "text": "ההטבה לחיילים משוחררים שונה מקופה לקופה: מה כלול בה, עד מתי אפשר לממש אותה, והאם יש חיתום."
+        },
+        {
+          "kind": "note",
+          "id": "not-read",
+          "text": "כאל ומאוחדת: לא הצלחנו לקרוא את העמודים שלהן, ולכן אין כאן שורה עליהן. בדקו ישירות מולן."
+        }
+      ]
+    },
+    {
+      "id": "service-index",
+      "heading": "השוואת ביטוח נסיעות: מדד השירות של רשות שוק ההון",
+      "intro": "הטבלה מעתיקה את מדד השירות שרשות שוק ההון מפרסמת לביטוח נסיעות לחו\"ל, בסדר ובשמות שבמצגת שלה. זה מדד השירות של הרגולטור, לא המלצה שלנו ולא מחיר.",
+      "blocks": [
+        {
+          "kind": "matrix",
+          "id": "service-index-2025",
+          "fact": {
+            "id": "service-index-2025",
+            "caption": "מדד השירות 2025, רשות שוק ההון, ביטוח וחיסכון, פורסם אוקטובר 2026, עמוד 18",
+            "columns": ["חברה", "משוקלל", "תשלום תביעות: משוקלל", "שיעור תשלום תביעות", "מהירות טיפול בתביעות", "טיפול בלקוחות", "תלונות ציבור", "זמן מענה טלפוני", "כלים דיגיטליים"],
+            "rows": [
+              { "label": "דיויד שילד", "values": [95, 99, 98, 100, 91, 98, 83, 99] },
+              { "label": "ביטוח ישיר", "values": [93, 95, 95, 95, 91, 95, 89, 88] },
+              { "label": "הפניקס", "values": [92, 97, 97, 96, 88, 93, 81, 100] },
+              { "label": "AIG", "values": [90, 99, 99, 100, 91, 84, 54, 99] },
+              { "label": "הראל", "values": [89, 88, 95, 81, 89, 91, 79, 100] },
+              { "label": "כלל", "values": [87, 87, 87, 88, 91, 83, 77, 99] },
+              { "label": "מנורה", "values": [84, 88, 92, 83, 84, 83, 64, 94] },
+              { "label": "מגדל", "values": [79, 80, 82, 79, 81, 83, 57, 96] },
+              { "label": "ממוצע", "values": [89, 92, 93, 90, 88, 89, 73, 97], "average": true }
+            ],
+            "source": "service-index-2025",
+            "locator": "עמוד 18",
+            "checkedAt": "2026-12-06"
+          }
+        },
+        {
+          "kind": "documents",
+          "id": "policy-documents",
+          "title": "נוסח הפוליסה באתר כל מבטח",
+          "intro": "הקישורים מובילים לעמוד ביטוח הנסיעות ולקובץ הפוליסה באתר של כל מבטח. הפוליסה היא המסמך הקובע.",
+          "columns": ["מבטח", "עמוד ביטוח הנסיעות", "נוסח הפוליסה", "תאריך בדיקה"],
+          "facts": [
+            {
+              "id": "harel",
+              "label": "הראל",
+              "documents": [
+                { "label": "First Class", "url": "https://media.harel-group.co.il/media/k2jji3iq/%D7%AA%D7%A0%D7%90%D7%99-%D7%A4%D7%95%D7%9C%D7%99%D7%A1%D7%AA-%D7%91%D7%99%D7%98%D7%95%D7%97-%D7%A0%D7%A1%D7%99%D7%A2%D7%95%D7%AA-%D7%9C%D7%97%D7%95%D7%9C-first-class.pdf" },
+                { "label": "דרכון פרימיום", "url": "https://media.harel-group.co.il/media/xhhnzbli/%D7%AA%D7%A0%D7%90%D7%99-%D7%A4%D7%95%D7%9C%D7%99%D7%A1%D7%AA-%D7%91%D7%99%D7%98%D7%95%D7%97-%D7%A0%D7%A1%D7%99%D7%A2%D7%95%D7%AA-%D7%9C%D7%97%D7%95%D7%9C-%D7%93%D7%A8%D7%9B%D7%95%D7%9F-%D7%A4%D7%A8%D7%99%D7%9E%D7%99%D7%95%D7%9D.pdf" }
+              ],
+              "source": "harel-travel",
+              "checkedAt": "2026-12-06"
+            },
+            {
+              "id": "migdal",
+              "label": "מגדל",
+              "documents": [
+                { "label": "מגדל מסע עולמי", "url": "https://www.migdal.co.il/_files/ugd/571a7f_65ef74a9c7134f34b3ac4ef48ff5e283.pdf" }
+              ],
+              "source": "migdal-travel",
+              "checkedAt": "2026-12-06"
+            },
+            {
+              "id": "phoenix",
+              "label": "הפניקס",
+              "documents": [
+                { "label": "הפניקס Smart Travel", "url": "https://www.fnx.co.il/sites/docs/polarchive/TravelInsurance/300304230_0724.pdf" }
+              ],
+              "source": "phoenix-travel",
+              "checkedAt": "2026-12-06"
+            },
+            {
+              "id": "menora",
+              "label": "מנורה מבטחים",
+              "documents": [
+                { "label": "MENORA TOP TRAVEL", "url": "https://cdn.menoramivt.co.il/public/docs/20250731/%D7%AA%D7%A0%D7%90%D7%99-%D7%A4%D7%95%D7%9C%D7%99%D7%A1%D7%94.pdf" }
+              ],
+              "source": "menora-travel",
+              "checkedAt": "2026-12-06"
+            },
+            {
+              "id": "aig",
+              "label": "AIG",
+              "documents": [
+                { "label": "פוליסת נסיעות לחו\"ל, בתוקף מ-19.1.2026", "url": "https://www.aig.co.il/media/tjojn1e3/travel-%D7%A4%D7%95%D7%9C%D7%99%D7%A1%D7%AA-%D7%A0%D7%A1%D7%99%D7%A2%D7%95%D7%AA-%D7%9C%D7%97%D7%95%D7%9C-%D7%91%D7%AA%D7%95%D7%A7%D7%A3-%D7%94%D7%97%D7%9C-%D7%9E-19012026.pdf" }
+              ],
+              "source": "aig-travel",
+              "checkedAt": "2026-12-06"
+            },
+            {
+              "id": "direct",
+              "label": "ביטוח ישיר",
+              "documents": [
+                { "label": "תמצית כיסויים בלבד", "url": "https://www.555.co.il/sites/default/files/Travel/Tamtsit_Kissuim_New_11.12.2026.pdf.pdf" }
+              ],
+              "note": "כקובץ באתר מצאנו רק את תמצית הכיסויים. הפוליסה המלאה נפתחת דרך טופס באתר.",
+              "source": "direct-travel",
+              "checkedAt": "2026-12-06"
+            },
+            {
+              "id": "passportcard",
+              "label": "PassportCard (דיויד שילד)",
+              "documents": [
+                { "label": "הפוליסה, נובמבר 2025", "url": "https://www.passportcard.co.il/wp-content/uploads/2025/11/9848062031-pcil-policy-281025.pdf" }
+              ],
+              "note": "החברה המבטחת: דיויד שילד חברה לביטוח.",
+              "source": "passportcard-travel",
+              "checkedAt": "2026-12-06"
+            },
+            {
+              "id": "clal",
+              "label": "כלל",
+              "documents": [
+                { "label": "מדיכלל עולמי, לחברי כללית", "url": "https://travel.clalit.co.il/SiteCollectionDocuments/polisa_mediclal.pdf" },
+                { "label": "מדיכלל עולמי, לחברי לאומית", "url": "https://www.leumit.co.il/media/llrfnj3l/%D7%9E%D7%93%D7%99%D7%9B%D7%9C%D7%9C-%D7%A2%D7%95%D7%9C%D7%9E%D7%99-%D7%97%D7%91%D7%A8%D7%99-%D7%9C%D7%90%D7%95%D7%9E%D7%99%D7%AA.pdf" }
+              ],
+              "note": "לא מצאנו באתר של כלל קישור קבוע לפוליסת הפרט. אלה הפוליסות הקבוצתיות של כלל דרך כללית ולאומית.",
+              "source": "clal-travel",
+              "checkedAt": "2026-12-06"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "war-cancellation",
+      "heading": "ביטוח ביטול נסיעה עקב מלחמה",
+      "intro": "שני מקורות רשמיים עוסקים בזה: חוק שירותי תעופה, כשחברת התעופה מבטלת את הטיסה, וחוזר רשות שוק ההון, על הרחבת ביטול וקיצור נסיעה בפוליסה.",
+      "blocks": [
+        {
+          "kind": "list",
+          "id": "airline-cancels",
+          "title": "כשחברת התעופה מבטלת את הטיסה",
+          "facts": [
+            {
+              "id": "cancelled-flight",
+              "label": "מה נחשב טיסה שבוטלה",
+              "text": "לפי החוק: טיסה שלא התקיימה, או טיסה שהמריאה באיחור של שמונה שעות לפחות.",
+              "tag": "statute",
+              "source": "aviation-law-2012",
+              "locator": "סעיף 1",
+              "printedDate": "2012-05-29",
+              "checkedAt": "2026-12-06"
+            },
+            {
+              "id": "airline-duty",
+              "label": "מה הנוסע מקבל",
+              "text": "נוסע בטיסה שבוטלה זכאי לקבל ממפעיל הטיסה או מהמארגן שירותי סיוע, השבת תמורה או כרטיס טיסה חלופי \"לפי בחירת הנוסע\", ופיצוי כספי לפי התוספת הראשונה לחוק.",
+              "tag": "statute",
+              "source": "aviation-law-2012",
+              "locator": "סעיף 6(א)",
+              "printedDate": "2012-05-29",
+              "checkedAt": "2026-12-06"
+            },
+            {
+              "id": "special-circumstances",
+              "label": "\"נסיבות מיוחדות\"",
+              "text": "כשהטיסה בוטלה \"בשל נסיבות מיוחדות שלא היו בשליטתו\" של מפעיל הטיסה, הנוסע לא זכאי לפיצוי הכספי. החריג שולל רק את הפיצוי הכספי: שירותי הסיוע והבחירה בין השבת תמורה לכרטיס חלופי נשארים.",
+              "tag": "statute",
+              "source": "aviation-law-2012",
+              "locator": "סעיף 6(ה)(1)",
+              "printedDate": "2012-05-29",
+              "checkedAt": "2026-12-06"
+            },
+            {
+              "id": "swords-of-iron",
+              "label": "תיקון חרבות ברזל",
+              "text": "תיקון מס' 2 והוראת שעה, חרבות ברזל, התשפ\"ה-2025, הוסיף את סעיף 9א: כשהוכרז מצב מיוחד ליותר מ-14 ימים, השר רשאי לשנות בצו את ההטבות לנוסע, לתקופה של עד 60 יום. בין השינויים האפשריים: הגבלת הלינה, שינוי הזכאות לכרטיס חלופי, ושלילת הפיצוי הכספי לתקופה של עד 45 יום. את נוסח סעיף 9א קראנו בנוסח המשולב של החוק.",
+              "tag": "statute",
+              "source": "aviation-law-amendment-2025",
+              "also": ["aviation-law-consolidated"],
+              "locator": "סעיף 9א",
+              "printedDate": "2025-02-11",
+              "checkedAt": "2026-12-06"
+            }
+          ]
+        },
+        {
+          "kind": "list",
+          "id": "policy-extension",
+          "title": "כשאתם מבטלים: הרחבת ביטול וקיצור נסיעה",
+          "facts": [
+            {
+              "id": "reservists-war",
+              "label": "מילואים, צו 8 או צו 9",
+              "text": "ההרחבה מכסה גם \"מבוטח שנמצא בשירות מילואים מכוח סעיפים 8 או 9 לחוק שירות המילואים\". הזכאות \"תחל ממועד מכירת הכיסוי ולא ממועד מאוחר יותר\".",
+              "tag": "circular",
+              "source": "circular-2016-1-26",
+              "locator": "סעיף 2(ב)(ג)(1)(ב)(1)(ב) ו-(ה)",
+              "checkedAt": "2026-12-06"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "id": "read-exclusions",
+          "text": "אם סיבת הביטול לא מופיעה ברשימה שבפוליסה, הכיסוי תלוי בנוסח הפוליסה: קראו את רשימת המקרים ואת החריגים לפני הרכישה."
+        }
+      ]
+    }
+  ]
+}

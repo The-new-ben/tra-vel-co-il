@@ -4457,3 +4457,76 @@ html.is-trip-takeover-open { overflow: hidden; }
   .cost-table-grid tbody th { font-weight: 800; }
   .cost-row.is-live .cost-cell-found > .cost-num { font-size: 22px; }
 }
+
+/* Sourced insurance facts on /travel-insurance/ (theme 1.44.3). The look of a
+   regulator form and a printed policy schedule: ink #14202B on pale paper
+   #F1F5F4 with a faint #DCE6E4 ledger grid, links #1C5DA4, statutory and
+   first-layer tags in green #3F6E33, extension tags in magenta #A3195B,
+   hairline rules #9FB3B0, white table boxes with a two pixel ink border, no
+   rounded cards and no shadows. Heebo only, tabular digits, numbers isolated
+   left to right. Every table sits in its own horizontal scroll box, so the
+   page never overflows at 375px. */
+.insurance-facts { padding: 88px 0 96px; color: #14202B; background-color: #F1F5F4; background-image: linear-gradient(#DCE6E4 1px, transparent 1px), linear-gradient(90deg, #DCE6E4 1px, transparent 1px); background-size: 48px 48px; border-top: 2px solid #14202B; }
+.insurance-facts .page-width { display: grid; gap: 72px; min-width: 0; }
+.insurance-facts-part { display: grid; gap: 18px; min-width: 0; }
+.insurance-facts h2 { margin: 0; max-width: 920px; color: #14202B; font-size: clamp(28px,3.4vw,44px); font-weight: 800; line-height: 1.12; letter-spacing: -1.2px; padding-bottom: 14px; border-bottom: 2px solid #14202B; }
+.insurance-facts h3 { margin: 14px 0 0; color: #14202B; font-size: 21px; font-weight: 800; line-height: 1.3; }
+.insurance-facts-intro { margin: 0; max-width: 780px; color: #14202B; font-size: 17px; line-height: 1.7; }
+.insurance-facts a { color: #1C5DA4; font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.insurance-facts a:hover { text-decoration-thickness: 2px; }
+.insurance-facts a:focus-visible { outline: 3px solid #14202B; outline-offset: 2px; }
+.insurance-facts-num { direction: ltr; unicode-bidi: isolate; white-space: nowrap; font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+.insurance-facts-scroll { min-width: 0; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; background: #fff; border: 2px solid #14202B; }
+.insurance-facts-scroll:focus-visible { outline: 3px solid #1C5DA4; outline-offset: 3px; }
+.insurance-facts-table { width: 100%; min-width: 560px; border-collapse: collapse; text-align: right; color: #14202B; font-size: 15px; line-height: 1.55; font-variant-numeric: tabular-nums; }
+.insurance-facts-table caption { caption-side: top; padding: 12px 16px; text-align: right; color: #14202B; font-size: 13.5px; font-weight: 700; line-height: 1.5; border-bottom: 1px solid #9FB3B0; }
+.insurance-facts-table th, .insurance-facts-table td { padding: 12px 14px; text-align: right; vertical-align: top; border-bottom: 1px solid #9FB3B0; }
+.insurance-facts-table thead th { padding-top: 10px; padding-bottom: 10px; color: #4A5A68; font-size: 12.5px; font-weight: 700; line-height: 1.35; border-bottom: 2px solid #14202B; }
+.insurance-facts-table tbody th { font-weight: 800; }
+.insurance-facts-table tbody tr:last-child > * { border-bottom: 0; }
+.insurance-facts-table.is-tagged { min-width: 640px; }
+.insurance-facts-table.is-tagged thead th:nth-child(1) { width: 20%; }
+.insurance-facts-table.is-tagged thead th:nth-child(3) { width: 12%; }
+.insurance-facts-table.is-tagged thead th:nth-child(4) { width: 26%; }
+.insurance-facts-table:not(.is-tagged):not(.insurance-facts-matrix):not(.insurance-facts-docs-table) thead th:nth-child(1) { width: 18%; }
+.insurance-facts-table:not(.is-tagged):not(.insurance-facts-matrix):not(.insurance-facts-docs-table) thead th:nth-child(3) { width: 30%; }
+.insurance-facts-source { color: #4A5A68; }
+.insurance-facts-stamp { display: block; color: #4A5A68; font-size: 12.5px; font-weight: 500; line-height: 1.55; }
+.insurance-facts-stamp a { font-weight: 600; }
+.insurance-facts-checked { color: #4A5A68; font-size: 12.5px; white-space: nowrap; }
+.insurance-facts-aside { display: block; margin-top: 4px; color: #4A5A68; font-size: 13px; line-height: 1.5; }
+.insurance-facts-tag { display: inline-block; padding: 1px 8px; border: 1.5px solid currentColor; background: #fff; font-size: 12px; font-weight: 800; line-height: 1.6; letter-spacing: .3px; white-space: nowrap; vertical-align: 1px; }
+.insurance-facts-tag.is-law { color: #3F6E33; }
+.insurance-facts-tag.is-extension { color: #A3195B; }
+.insurance-facts-matrix { min-width: 820px; }
+.insurance-facts-matrix thead th { vertical-align: bottom; }
+.insurance-facts-matrix thead th:first-child { width: 14%; }
+.insurance-facts-matrix td { text-align: center; font-weight: 700; }
+.insurance-facts-matrix tbody th { white-space: nowrap; }
+.insurance-facts-matrix tr.is-average > * { border-top: 2px solid #14202B; background: #F1F5F4; font-weight: 800; }
+.insurance-facts-matrix caption { font-size: 14px; }
+.insurance-facts-docs-table { min-width: 640px; }
+.insurance-facts-docs-table thead th:nth-child(1) { width: 18%; }
+.insurance-facts-docs-table thead th:nth-child(4) { width: 15%; }
+.insurance-facts-documents { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.insurance-facts-items { display: grid; gap: 12px; padding: 16px 18px; background: #fff; border: 2px solid #14202B; }
+.insurance-facts-items-lead { margin: 0; font-size: 16px; line-height: 1.6; }
+.insurance-facts-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.insurance-facts-chips li { padding: 5px 10px; border: 1.5px solid #A3195B; background: #fff; color: #14202B; font-size: 14.5px; font-weight: 600; line-height: 1.45; }
+.insurance-facts-list { list-style: none; margin: 0; padding: 0; background: #fff; border: 2px solid #14202B; }
+.insurance-facts-list > li { display: grid; gap: 6px; padding: 14px 18px; border-bottom: 1px solid #9FB3B0; }
+.insurance-facts-list > li:last-child { border-bottom: 0; }
+.insurance-facts-item-text { margin: 0; font-size: 15.5px; line-height: 1.65; }
+.insurance-facts-note { margin: 0; max-width: 860px; padding: 10px 14px; background: #fff; border-inline-start: 4px solid #14202B; color: #14202B; font-size: 15px; line-height: 1.6; }
+.insurance-facts-guide { margin: 0; font-size: 16px; line-height: 1.6; }
+.insurance-facts-boundary { margin: 0; max-width: 920px; padding-top: 16px; border-top: 1px solid #9FB3B0; color: #4A5A68; font-size: 13.5px; line-height: 1.65; }
+.insurance-facts-visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+@media (max-width: 600px) {
+  .insurance-facts { padding: 56px 0 64px; background-size: 32px 32px; }
+  .insurance-facts .page-width { gap: 52px; }
+  .insurance-facts h2 { font-size: 27px; letter-spacing: -.6px; }
+  .insurance-facts-intro { font-size: 16px; }
+  .insurance-facts-table { font-size: 14px; }
+  .insurance-facts-table th, .insurance-facts-table td { padding: 10px 11px; }
+  .insurance-facts-items, .insurance-facts-list > li { padding: 12px 14px; }
+}
