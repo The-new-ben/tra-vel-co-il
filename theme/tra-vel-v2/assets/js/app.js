@@ -5477,17 +5477,26 @@ function renderHotelAreaMap(payload, form) {
   const recommended = payload.properties?.find(property => property.id === payload.recommended);
   const detailArea = payload.areas.find(area => area.id === selectedArea) || payload.areas.find(area => area.id === recommended?.area_id) || payload.areas[0];
   const liveArea = commercialDataMode(payload) === 'live';
+  // Theme 1.44.1: a demo payload has no real hotel rate, so its area pins
+  // name the area in words only. No nightly amount, and no "empty" state
+  // drawn from sample inventory.
+  const demoStay = commercialDataMode(payload) === 'demo';
   setHotelAreaDetail(detailArea, liveArea);
   payload.areas.forEach(area => {
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = `hotel-area-pin${area.id === detailArea?.id ? ' is-active' : ''}${area.visible_properties === 0 ? ' is-empty' : ''}`;
+    button.className = `hotel-area-pin${area.id === detailArea?.id ? ' is-active' : ''}${!demoStay && area.visible_properties === 0 ? ' is-empty' : ''}`;
     button.dataset.hotelArea = area.id;
     button.style.left = `${area.position.x}%`;
     button.style.top = `${area.position.y}%`;
-    button.setAttribute('aria-label', `${area.name}, ${liveArea ? 'מחיר ממוצע' : 'מחיר לתכנון'} €${area.average_nightly} ללילה`);
-    appendTextElement(button, 'strong', `${liveArea ? '' : 'מ־'}€${area.average_nightly}`);
-    appendTextElement(button, 'span', area.short_name);
+    if (demoStay) {
+      button.setAttribute('aria-label', area.name);
+      appendTextElement(button, 'strong', area.short_name);
+    } else {
+      button.setAttribute('aria-label', `${area.name}, ${liveArea ? 'מחיר ממוצע' : 'מחיר לתכנון'} €${area.average_nightly} ללילה`);
+      appendTextElement(button, 'strong', `${liveArea ? '' : 'מ־'}€${area.average_nightly}`);
+      appendTextElement(button, 'span', area.short_name);
+    }
     button.addEventListener('click', () => {
       form.elements.area.value = area.id;
       searchHotels(form);
@@ -5496,10 +5505,46 @@ function renderHotelAreaMap(payload, form) {
   });
 }
 
+/**
+ * Theme 1.44.1: the honest state of the hotel results while the payload is
+ * demo. No sample lodging, rate, guest score or review count is shown; the
+ * traveler keeps the area guide on the map and the assisted check for a
+ * hotel in the chosen area.
+ */
+function renderHotelPlanningState(container, payload) {
+  const recommended = payload.properties?.find(property => property.id === payload.recommended);
+  const area = payload.areas?.find(item => item.id === payload.search?.area)
+    || payload.areas?.find(item => item.id === recommended?.area_id)
+    || payload.areas?.[0];
+  const offerId = `hotel-area-${area?.id || 'search'}`;
+  const state = document.createElement('div');
+  state.className = 'hotel-empty';
+  state.dir = 'rtl';
+  state.dataset.hotelPlanningState = '';
+  state.dataset.dataMode = 'demo';
+  appendTextElement(state, 'strong', 'עוד אין לנו מחירי מלונות אמיתיים');
+  appendTextElement(state, 'p', 'לכן לא מוצגים כאן מלונות לדוגמה, מחירים או דירוגים. בחרו אזור במפה כדי לקרוא עליו, ונבדוק בשבילכם מלון באזור שבחרתם.');
+  const action = document.createElement('button');
+  action.className = 'hotel-offer-action';
+  action.type = 'button';
+  configureCommercialAction(action, 'hotel', {id: offerId, bookable: false, provider: 'demo'}, payload, {
+    id: offerId,
+    title: area?.name ? `מלון באזור ${area.name}` : 'בדיקת מלון',
+    subtitle: payload.destination?.city || '',
+    price_scope: 'demo'
+  });
+  state.append(action);
+  container.append(state);
+}
+
 function renderHotelProperties(payload) {
   const container = document.querySelector('[data-hotel-results]');
   if (!container) return;
   container.replaceChildren();
+  if (commercialDataMode(payload) === 'demo') {
+    renderHotelPlanningState(container, payload);
+    return;
+  }
   if (!payload.properties?.length) {
     appendTextElement(container, 'p', 'לא נמצאו מלונות שמתאימים לכל המסננים. נסו להסיר מסנן או להציג את כל האזורים.', 'hotel-empty');
     return;
@@ -5628,11 +5673,16 @@ async function searchHotels(form) {
     const modeLabels = {live: 'מחירים שנבדקו כעת', mixed: 'מחירי תכנון עם חלק שנבדק', demo: 'מחירי תכנון והשוואה'};
     const cacheLabels = {miss: 'עודכן עכשיו', fresh: 'תוצאה שמורה ועדכנית', stale_refreshing: 'מעדכן ברקע', stale_error: 'תוצאה אחרונה תקינה', degraded_fallback: 'חלק מהתוצאות אינן זמינות כרגע'};
     const freshness = payload.meta.data_mode === 'live' ? ` · ${cacheLabels[payload.meta.cache_state] || 'עודכן'}` : '';
-    const noExactResult = commercialSearchResultNeedsPersonalCheck(payload);
+    // A demo payload has no real inventory to match against, so it never
+    // reports a count of places or a missing exact match.
+    const demoStay = commercialDataMode(payload) === 'demo';
+    const noExactResult = !demoStay && commercialSearchResultNeedsPersonalCheck(payload);
     setExperiencePersonalCheck(form, noExactResult, 'hotels');
-    if (status) status.textContent = noExactResult
-      ? 'אין כרגע התאמה מדויקת לפרטים האלה. אפשר לשנות פרט אחד כאן ולנסות שוב, או לבקש בדיקה אישית.'
-      : `${payload.meta.result_count} מקומות · ${payload.search.nights} לילות · ${modeLabels[payload.meta.data_mode] || modeLabels.demo}${freshness}`;
+    if (status) status.textContent = demoStay
+      ? `${payload.areas?.length || 0} אזורי לינה · ${payload.search.nights} לילות · עוד אין מחירי מלונות אמיתיים`
+      : (noExactResult
+        ? 'אין כרגע התאמה מדויקת לפרטים האלה. אפשר לשנות פרט אחד כאן ולנסות שוב, או לבקש בדיקה אישית.'
+        : `${payload.meta.result_count} מקומות · ${payload.search.nights} לילות · ${modeLabels[payload.meta.data_mode] || modeLabels.demo}${freshness}`);
     form.dataset.state = payload.meta.data_mode;
   } catch (error) {
     if (error?.name === 'AbortError' || generation !== hotelSearchGeneration) return;
