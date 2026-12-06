@@ -67,6 +67,7 @@ const requiredFiles = [
   'inc/guides.php',
   'inc/hero-queue.php',
   'inc/seo.php',
+  'inc/cost-table.php',
   'assets/css/app.css',
   'assets/js/app.js',
   'assets/js/globe-3d.js',
@@ -90,6 +91,7 @@ const requiredFiles = [
   'assets/data/guide-source-packet.schema.json',
   'assets/data/home-hero-queue.json',
   'assets/data/editorial-directory.json',
+  'assets/data/cost-observations.json',
   'assets/vendor/lucide.min.js',
   'assets/images/earth-blue-marble.jpg',
   'assets/images/earth-blue-marble-2048.jpg',
@@ -120,6 +122,7 @@ const deployWorkflow = existsSync(deployWorkflowPath) ? readFileSync(deployWorkf
 for (const [name, source] of [['theme CI', themeCiWorkflow], ['theme deploy', deployWorkflow]]) {
   if (!source.includes('node scripts/ci/validate-content-opportunity-registry.mjs')) failures.push(`The ${name} workflow does not validate the SEO content opportunity registry.`);
   if (!source.includes('php scripts/ci/validate-guide-publication-runtime.php')) failures.push(`The ${name} workflow does not enforce the guide publication runtime contract.`);
+  if (!source.includes('php scripts/ci/validate-cost-table-runtime.php')) failures.push(`The ${name} workflow does not enforce the sourced cost table contract.`);
   if (!source.includes('python3 scripts/ci/verify_theme_preflight.py --requirements theme/tra-vel-v2/release-requirements.json --validate-only')) failures.push(`The ${name} workflow does not validate theme release requirements without network access.`);
 }
 if ((themeCiWorkflow.match(/- "content\/seo\/\*\*"/g) || []).length < 2) failures.push('Theme CI must run for both pull-request and push changes to the SEO content registry.');

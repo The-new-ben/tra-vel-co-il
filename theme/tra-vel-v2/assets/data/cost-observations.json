@@ -1,0 +1,83 @@
+{
+  "schema": "tra-vel-cost-observations",
+  "schemaVersion": 2,
+  "maxAgeDays": 90,
+  "law": "Every fact here was read from a named source on checkedAt, and that source must carry licence open-data or permitted. A source we may not use commercially stays listed with licence not-permitted and the reason, never with a figure, so any row that points at it fails CI and is never rendered. A row whose checkedAt is older than maxAgeDays is not rendered. Prices are never typed here: the flight price is read live from the price engine, and a cost we have no licensed source for is written in words, with no digits, under unpriced.",
+  "sources": {
+    "iaa-flight-board": {
+      "name": "Israel Airports Authority flight board",
+      "label": "לוח הטיסות של רשות שדות התעופה",
+      "publisher": "data.gov.il",
+      "url": "https://data.gov.il/he/datasets/airport_authority/flydata",
+      "dataUrl": "https://data.gov.il/api/3/action/datastore_search?resource_id=e83f763b-b7d7-479e-b172-ae981ddc6de5",
+      "licence": "open-data",
+      "licenceNote": "data.gov.il dataset flydata (מאגר טיסות), organisation airport_authority, licence Other (Open)."
+    },
+    "numbeo": {
+      "name": "Numbeo",
+      "url": "https://www.numbeo.com/",
+      "licence": "not-permitted",
+      "licenceUrl": "https://www.numbeo.com/common/terms_of_use.jsp",
+      "licenceNote": "Terms read 2026-12-06: free use is for personal and academic use only, commercial use needs a paid data licence. No Numbeo figure is stored or shown."
+    }
+  },
+  "tables": [
+    {
+      "id": "thailand-costs",
+      "guidePath": "/destinations/thailand/",
+      "anchor": "costs",
+      "title": "תקציב לתאילנד: מה בדקנו, ומה עוד לא",
+      "flight": {
+        "mapState": "bangkok",
+        "currency": "ils",
+        "fallbackUrl": "/flights/?destination=BKK"
+      },
+      "facts": [
+        {
+          "id": "direct-flights-tlv",
+          "label": "טיסה ישירה מנתב\"ג",
+          "text": "טסות ישיר לבנגקוק",
+          "note": "בלי מחיר בשורה הזאת",
+          "items": [
+            { "name": "El Al", "label": "אל על", "codes": ["LY081", "LY083", "LY085"] },
+            { "name": "Arkia", "label": "ארקיע", "codes": ["IZ591"] }
+          ],
+          "source": "iaa-flight-board",
+          "observedFrom": "2026-12-05",
+          "observedTo": "2026-12-09",
+          "checkedAt": "2026-12-06"
+        }
+      ],
+      "unpriced": [
+        {
+          "id": "daily-bangkok",
+          "label": "אוכל, תחבורה ומוניות בבנגקוק",
+          "text": "עוד אין לנו מקור מורשה למחירי היום יום, ונוסיף אותם כשיהיה",
+          "linkLabel": "תחבורה בתוך הערים והאיים",
+          "url": "#transport"
+        },
+        {
+          "id": "hotel-night",
+          "label": "לינה ללילה",
+          "text": "לפי אזור ועונה, בלי מספר: אין לנו מחיר מלון שבדקנו",
+          "linkLabel": "השוו מלונות בבנגקוק",
+          "url": "/hotels/?destination=BKK"
+        },
+        {
+          "id": "domestic-flights-ferries",
+          "label": "טיסות פנים ומעבורות לאיים",
+          "text": "לפי המסלול, בלי מספר",
+          "linkLabel": "איך עוברים בין האיים",
+          "url": "#islands"
+        },
+        {
+          "id": "travel-insurance",
+          "label": "ביטוח נסיעות",
+          "text": "לפי גיל, משך ופעילויות, בלי מספר",
+          "linkLabel": "ביטוח נסיעות לתאילנד",
+          "url": "/travel-insurance/?trip_destination=bangkok"
+        }
+      ]
+    }
+  ]
+}
