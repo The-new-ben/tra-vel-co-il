@@ -43,7 +43,7 @@ function tra_vel_v2_affiliate_programs() {
 			'option_url'     => 'tra_vel_v2_affiliate_url_ekta',
 			'option_enabled' => 'tra_vel_v2_affiliate_enabled_ekta',
 			'cta_label'      => __( 'בדקו ביטוח נסיעות', 'tra-vel-v2' ),
-			'fallback_label' => __( 'קבלו הצעת ביטוח בוואטסאפ', 'tra-vel-v2' ),
+			'fallback_label' => __( 'שאלו אותנו על המדריך בוואטסאפ', 'tra-vel-v2' ),
 		),
 		'activities_generic' => array(
 			'label'          => __( 'ספק פעילויות וכרטיסים', 'tra-vel-v2' ),

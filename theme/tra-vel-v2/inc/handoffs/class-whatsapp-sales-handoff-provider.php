@@ -92,8 +92,17 @@ function tra_vel_v2_register_whatsapp_sales_handoff( $providers ) {
 				'activity'  => __( 'פעילות', 'tra-vel-v2' ),
 				'esim'      => 'eSIM',
 			);
-			$lines = array(
-				__( 'שלום, אני רוצה הצעת מחיר מאומתת דרך Tra-Vel.', 'tra-vel-v2' ),
+			// Theme 1.44.4: Tra-Vel holds no insurance agent licence, so the
+			// insurance message asks a question about the guide and never asks
+			// us for a quote. Previous insurance wording, kept for a one-word
+			// revert by the owner: first line "שלום, אני רוצה הצעת מחיר מאומתת
+			// דרך Tra-Vel." and last line "אשמח לבדוק מחיר נוכחי, זמינות, מה
+			// כלול ותנאי שינוי לפני הזמנה." (same as every other vertical).
+			$is_insurance = 'insurance' === ( $context['vertical'] ?? '' );
+			$lines        = array(
+				$is_insurance
+					? __( 'שלום, יש לי שאלה על המידע בעמוד ביטוח הנסיעות של Tra-Vel.', 'tra-vel-v2' )
+					: __( 'שלום, אני רוצה הצעת מחיר מאומתת דרך Tra-Vel.', 'tra-vel-v2' ),
 				sprintf( __( 'מה מחפשים: %s', 'tra-vel-v2' ), $vertical_labels[ $context['vertical'] ] ?? $context['vertical'] ),
 			);
 			if ( ! empty( $context['offer_id'] ) ) {
@@ -120,7 +129,9 @@ function tra_vel_v2_register_whatsapp_sales_handoff( $providers ) {
 			if ( $context['budget'] > 0 ) {
 				$lines[] = sprintf( __( 'תקציב מרבי: %s %s', 'tra-vel-v2' ), number_format_i18n( $context['budget'] ), $context['currency'] );
 			}
-			$lines[] = __( 'אשמח לבדוק מחיר נוכחי, זמינות, מה כלול ותנאי שינוי לפני הזמנה.', 'tra-vel-v2' );
+			$lines[] = $is_insurance
+				? __( 'אשמח להבין מה לבדוק בפוליסה לפני שאני פונה למבטח.', 'tra-vel-v2' )
+				: __( 'אשמח לבדוק מחיר נוכחי, זמינות, מה כלול ותנאי שינוי לפני הזמנה.', 'tra-vel-v2' );
 
 			return 'https://api.whatsapp.com/send?' . http_build_query(
 				array(

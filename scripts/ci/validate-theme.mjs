@@ -819,6 +819,21 @@ for (const marker of ['supporting_guides', 'array_merge( $earth_destinations, $s
 for (const marker of ['data-directory-styles', 'tra_vel_v2_pillar_configs()', 'tra_vel_v2_pillar_page_is_publishable( $style_page->ID )', "'publish' !== $style_page->post_status"]) {
   if (!directoryPage.includes(marker)) failures.push(`Guides travel-style links are missing ${marker}.`);
 }
+// Theme 1.44.4: no insurance quote wording from us (no agent licence). The insurance WhatsApp card and message ask a
+// question about the guide; every other vertical keeps its quote request.
+{
+  const experiencePage = readFileSync(join(themeRoot, 'page-experience.php'), 'utf8');
+  const affiliateRegistry = readFileSync(join(themeRoot, 'inc/affiliate-programs.php'), 'utf8');
+  const whatsappProvider = readFileSync(join(themeRoot, 'inc/handoffs/class-whatsapp-sales-handoff-provider.php'), 'utf8');
+  for (const [name, source] of [['page-experience.php', experiencePage], ['inc/affiliate-programs.php', affiliateRegistry]]) {
+    for (const banned of ['הצעת ביטוח בוואטסאפ', 'יבדוק איתכם אפשרויות ביטוח']) {
+      if (source.includes(banned)) failures.push(`${name} still offers an insurance quote: ${banned}`);
+    }
+  }
+  for (const marker of ["'insurance' === ( $context['vertical'] ?? '' )", 'שלום, יש לי שאלה על המידע בעמוד ביטוח הנסיעות של Tra-Vel.', 'אשמח להבין מה לבדוק בפוליסה לפני שאני פונה למבטח.']) {
+    if (!whatsappProvider.includes(marker)) failures.push(`WhatsApp insurance message is missing ${marker}.`);
+  }
+}
 
 const guideRuntimeSource = readFileSync(join(themeRoot, 'inc/guides.php'), 'utf8');
 if (!guideRuntimeSource.includes("'_tra_vel_publication_status'") || !guideRuntimeSource.includes('tra_vel_v2_sanitize_publication_status')) failures.push('Guide publication status is not registered and exposed to the runtime contract.');
