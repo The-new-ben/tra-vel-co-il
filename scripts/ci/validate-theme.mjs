@@ -1463,8 +1463,9 @@ if (!existsSync(heroQueuePath)) {
 }
 
 // Theme 1.25.0 dive store: every dive reveals the location's services below
-// the globe with truthful sample pricing, a single footnote per panel, and no
-// new scroll traps. These checks extend the 1.24.x contract; none replace it.
+// the globe with no new scroll traps. Theme 1.43.3 replaced the illustration
+// footnote: amounts appear only from live supplier layers, so the panel carries
+// no footnote at all. These checks extend the 1.24.x contract.
 for (const marker of [
   'const NEAR_LOD_DISTANCE = 3.0;',
   'const TAP_PREVIEW_DELAY_MS = DOUBLE_TAP_WINDOW_MS;',
@@ -1480,18 +1481,16 @@ if (!/function focusPoint\(latitude, longitude, options = \{\}\) \{[\s\S]{0,900}
 if (!globeJs.includes('Math.min(state.animation ? state.animation.toDistance : state.distance, 3.05)')) failures.push('A selection-driven focus flight must not zoom back out past an in-flight dive.');
 if (/addEventListener\(\s*['"](?:wheel|mousewheel)['"]/.test(appJs)) failures.push('The dive store must never bind wheel listeners; page scrolling stays with the browser.');
 for (const [template, source] of [['front-page.php', frontPage], ['page-map.php', mapPage]]) {
-  for (const marker of ['data-dive-store', 'data-dive-breadcrumb', 'data-dive-back', 'data-dive-kicker', 'data-dive-title', 'data-dive-meta', 'data-dive-chips', 'data-dive-board', 'data-dive-nearby', 'data-dive-footnote', 'data-dive-live role="status" aria-live="polite" aria-atomic="true"']) {
+  for (const marker of ['data-dive-store', 'data-dive-breadcrumb', 'data-dive-back', 'data-dive-kicker', 'data-dive-title', 'data-dive-meta', 'data-dive-chips', 'data-dive-board', 'data-dive-nearby', 'data-dive-live role="status" aria-live="polite" aria-atomic="true"']) {
     if (!source.includes(marker)) failures.push(`${template} is missing the dive-store surface marker ${marker}.`);
   }
-  const footnoteCount = source.split('המחירים להמחשה; המחיר הסופי מאומת לפני התשלום.').length - 1;
-  if (footnoteCount !== 1) failures.push(`${template} must render exactly one dive-store price footnote (found ${footnoteCount}).`);
+  if (source.includes('data-dive-footnote') || source.includes('להמחשה')) failures.push(`${template} must not render the dive-store illustration footnote; the board shows no demo amount to explain.`);
   if (!source.includes('חזרה לעולם')) failures.push(`${template} is missing the dive-store back-to-world control.`);
 }
 if (mapPage.indexOf('data-dive-store') < mapPage.indexOf('class="map-status-row"') || mapPage.indexOf('data-dive-store') > mapPage.indexOf('data-map-destination-index')) failures.push('The map dive store must sit directly below the globe status row, before the destination index, never over the Earth.');
 if (frontPage.indexOf('data-dive-store') < frontPage.indexOf('data-home-globe') || frontPage.indexOf('data-dive-store') > frontPage.indexOf('data-map-result')) failures.push('The homepage dive store must sit between the globe panel and the result card, never over the Earth.');
-if (!appJs.includes("const diveStoreFootnoteText = 'המחירים להמחשה; המחיר הסופי מאומת לפני התשלום.';")) failures.push('The dive store is missing its canonical single price footnote text.');
-if ((appJs.split('המחירים להמחשה').length - 1) !== 1) failures.push('The dive-store price disclosure must exist exactly once in the client, never per card.');
-if (!appJs.includes('footnote.hidden = pricedLines === 0;')) failures.push('The dive-store footnote must appear only while at least one sample price is visible.');
+if (appJs.includes('diveStoreFootnoteText') || appJs.includes('להמחשה') || appJs.includes('data-dive-footnote')) failures.push('The client must not carry the retired dive-store illustration footnote.');
+if (!appJs.includes("if (discoveryDataMode === 'demo' || !data?.liveLayers?.[layer]) return false;")) failures.push('The dive store must refuse every supplier amount and lodging fact while the discovery data_mode is demo.');
 for (const marker of ['function diveStoreNextState', 'function diveStorePointKind', 'function diveStoreTargetKey', 'function nearestCuratedDestinations', 'function diveBreadcrumbTrail', 'function diveBundleCard', 'function diveHubCards', 'function renderGlobeDiveStore', 'function initGlobeDiveStore', 'function diveStoreStepBack', 'function setGlobeDiveDepthAttributes', 'function syncGlobeDiveStoreRoutes']) {
   if (!appJs.includes(marker)) failures.push(`The dive-store client kernel is missing ${marker}.`);
 }

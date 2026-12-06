@@ -38,6 +38,7 @@ defined( 'ABSPATH' ) || exit;
 
 define( 'TRA_VEL_V2_PRICE_ENDPOINT', 'https://api.travelpayouts.com/aviasales/v3/prices_for_dates' );
 define( 'TRA_VEL_V2_PRICE_BOOKING_ORIGIN', 'https://www.aviasales.com' );
+define( 'TRA_VEL_V2_PRICE_PROVIDER_NAME', 'Aviasales' );
 define( 'TRA_VEL_V2_PRICE_MARKER', '552866.tra-vel' );
 define( 'TRA_VEL_V2_PRICE_ORIGIN_AIRPORT', 'TLV' );
 define( 'TRA_VEL_V2_PRICE_CURRENCY', 'ILS' );
@@ -1457,6 +1458,56 @@ function tra_vel_v2_render_trip_cost( $map_state ) {
  */
 function tra_vel_v2_found_price_pin_label( $price ) {
 	return is_array( $price ) ? tra_vel_v2_format_found_price( $price ) : '';
+}
+
+/**
+ * The supplier a found price was observed at (theme 1.43.3).
+ *
+ * Proven by the record itself, never assumed: tra_vel_v2_price_deep_link()
+ * only ever builds links on the Aviasales booking origin, so a record whose
+ * link sits there was found in the Aviasales data feed. Anything else names
+ * no provider at all.
+ *
+ * @param array<string,mixed>|null $price Price payload.
+ * @return string Provider name, or an empty string.
+ */
+function tra_vel_v2_found_price_provider( $price ) {
+	if ( ! is_array( $price ) || empty( $price['deep_link'] ) || ! is_string( $price['deep_link'] ) ) {
+		return '';
+	}
+
+	return 0 === strpos( $price['deep_link'], TRA_VEL_V2_PRICE_BOOKING_ORIGIN . '/search/' ) ? TRA_VEL_V2_PRICE_PROVIDER_NAME : '';
+}
+
+/**
+ * The extra pin attributes the selected-pin card and the result card read
+ * (theme 1.43.3): the headline line, the provider and the found-on line.
+ *
+ * Every value comes from the same cached record as data-found-price. The
+ * found-on line is tra_vel_v2_found_price_freshness(), so its date is the
+ * moment this site retrieved the fare from the Travelpayouts feed
+ * (fetched_at); no time is ever invented for a record that lacks one.
+ *
+ * @param array<string,mixed>|null $price Price payload.
+ * @return string Escaped attribute markup with a leading space, or an empty string.
+ */
+function tra_vel_v2_found_price_pin_attributes( $price ) {
+	if ( '' === tra_vel_v2_found_price_pin_label( $price ) ) {
+		return '';
+	}
+
+	$markup = '';
+	foreach ( array(
+		'data-found-headline'  => tra_vel_v2_found_price_headline( $price ),
+		'data-found-provider'  => tra_vel_v2_found_price_provider( $price ),
+		'data-found-freshness' => tra_vel_v2_found_price_freshness( $price ),
+	) as $name => $value ) {
+		if ( '' !== $value ) {
+			$markup .= ' ' . $name . '="' . esc_attr( $value ) . '"';
+		}
+	}
+
+	return $markup;
 }
 
 /**

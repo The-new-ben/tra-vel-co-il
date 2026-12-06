@@ -1,13 +1,13 @@
 const destinationAssetBase = window.traVelV2?.assetUrl || './assets/';
 const fallbackDestinations = {
-  bangkok: { id: 'bangkok', city: 'בנגקוק', country: 'תאילנד', price: 'החל מ-$950', total: 'מחיר לתכנון לאדם', note: 'המחיר, הזמינות והתנאים מאומתים לפני התשלום', image: `${destinationAssetBase}thailand.jpg`, tags: ['12 לילות', 'עד עצירה אחת', 'כבודה בתכנון'], airport: 'BKK · בנגקוק', hotel: 'Siam · מרכז ותחבורה', weather: 'עונה חמה ולחה', latitude: 13.7563, longitude: 100.5018, x: 72, y: 61 },
-  athens: { id: 'athens', city: 'אתונה', country: 'יוון', price: 'החל מ-$189', total: 'מחיר לתכנון לאדם', note: 'המחיר, הזמינות והתנאים מאומתים לפני התשלום', image: `${destinationAssetBase}athens-acropolis.jpg`, tags: ['טיסה ישירה', '3 לילות', 'מרכז העיר'], airport: 'ATH · אתונה', hotel: 'Plaka · היסטוריה ואוכל', weather: 'מתאים לחופשה קצרה', latitude: 37.9838, longitude: 23.7275, x: 48, y: 43 },
-  budapest: { id: 'budapest', city: 'בודפשט', country: 'הונגריה', price: 'החל מ-$229', total: 'מחיר לתכנון לאדם', note: 'המחיר, הזמינות והתנאים מאומתים לפני התשלום', image: `${destinationAssetBase}city-budapest.webp`, tags: ['טיסה ישירה', '4 לילות', 'מרכז פשט'], airport: 'BUD · בודפשט', hotel: 'District V · מרכז ונוף', weather: 'עיר, ספא וקולינריה', latitude: 47.4979, longitude: 19.0402, x: 43, y: 32 },
-  prague: { id: 'prague', city: 'פראג', country: 'צ׳כיה', price: 'החל מ-$229', total: 'מחיר לתכנון לאדם', note: 'המחיר, הזמינות והתנאים מאומתים לפני התשלום', image: `${destinationAssetBase}city-prague.webp`, tags: ['טיסה ישירה', '4 לילות', 'מרכז היסטורי'], airport: 'PRG · פראג', hotel: 'Prague 1 · מרכז ותחבורה', weather: 'עיר, היסטוריה ואוכל', latitude: 50.0755, longitude: 14.4378, x: 39, y: 29 },
-  vienna: { id: 'vienna', city: 'וינה', country: 'אוסטריה', price: 'החל מ-$239', total: 'מחיר לתכנון לאדם', note: 'המחיר, הזמינות והתנאים מאומתים לפני התשלום', image: `${destinationAssetBase}city-vienna.webp`, tags: ['טיסה ישירה', '4 לילות', 'תרבות ומשפחות'], airport: 'VIE · וינה', hotel: 'Innere Stadt · מרכז ותחבורה', weather: 'עיר, תרבות וקצב רגוע', latitude: 48.2082, longitude: 16.3738, x: 41, y: 30 },
-  dubai: { id: 'dubai', city: 'דובאי', country: 'איחוד האמירויות', price: 'החל מ-$310', total: 'מחיר לתכנון לאדם', note: 'המחיר, הזמינות והתנאים מאומתים לפני התשלום', image: `${destinationAssetBase}city-dubai.webp`, tags: ['טיסה ישירה', 'סוף שבוע', 'עיר וחוף'], airport: 'DXB · דובאי', hotel: 'Creek · שוק ועיר עתיקה', weather: 'שמש ומלונות נופש', latitude: 25.2048, longitude: 55.2708, x: 59, y: 53 },
-  tokyo: { id: 'tokyo', city: 'טוקיו', country: 'יפן', price: 'החל מ-$875', total: 'מחיר לתכנון לאדם', note: 'המחיר, הזמינות והתנאים מאומתים לפני התשלום', image: `${destinationAssetBase}city-tokyo.webp`, tags: ['עד עצירה אחת', '10 לילות', 'מסלול עירוני'], airport: 'HND · טוקיו', hotel: 'Shinjuku · רכבות וחיי לילה', weather: 'עונות מובחנות', latitude: 35.6762, longitude: 139.6503, x: 84, y: 39 },
-  lisbon: { id: 'lisbon', city: 'ליסבון', country: 'פורטוגל', price: 'החל מ-$399', total: 'מחיר לתכנון לאדם', note: 'המחיר, הזמינות והתנאים מאומתים לפני התשלום', image: `${destinationAssetBase}city-lisbon.webp`, tags: ['7 לילות', 'עד עצירה אחת', 'עיר וחופים'], airport: 'LIS · ליסבון', hotel: 'Baixa · מרכז והליכה', weather: 'אקלים אטלנטי נוח', latitude: 38.7223, longitude: -9.1393, x: 29, y: 43 }
+  bangkok: { id: 'bangkok', city: 'בנגקוק', country: 'תאילנד', price: '', total: 'מחיר לתכנון לאדם', note: 'המחיר, הזמינות והתנאים מאומתים לפני התשלום', image: `${destinationAssetBase}thailand.jpg`, tags: ['12 לילות', 'עד עצירה אחת', 'כבודה בתכנון'], airport: 'BKK · בנגקוק', hotel: 'Siam · מרכז ותחבורה', weather: 'עונה חמה ולחה', latitude: 13.7563, longitude: 100.5018, x: 72, y: 61 },
+  athens: { id: 'athens', city: 'אתונה', country: 'יוון', price: '', total: 'מחיר לתכנון לאדם', note: 'המחיר, הזמינות והתנאים מאומתים לפני התשלום', image: `${destinationAssetBase}athens-acropolis.jpg`, tags: ['טיסה ישירה', '3 לילות', 'מרכז העיר'], airport: 'ATH · אתונה', hotel: 'Plaka · היסטוריה ואוכל', weather: 'מתאים לחופשה קצרה', latitude: 37.9838, longitude: 23.7275, x: 48, y: 43 },
+  budapest: { id: 'budapest', city: 'בודפשט', country: 'הונגריה', price: '', total: 'מחיר לתכנון לאדם', note: 'המחיר, הזמינות והתנאים מאומתים לפני התשלום', image: `${destinationAssetBase}city-budapest.webp`, tags: ['טיסה ישירה', '4 לילות', 'מרכז פשט'], airport: 'BUD · בודפשט', hotel: 'District V · מרכז ונוף', weather: 'עיר, ספא וקולינריה', latitude: 47.4979, longitude: 19.0402, x: 43, y: 32 },
+  prague: { id: 'prague', city: 'פראג', country: 'צ׳כיה', price: '', total: 'מחיר לתכנון לאדם', note: 'המחיר, הזמינות והתנאים מאומתים לפני התשלום', image: `${destinationAssetBase}city-prague.webp`, tags: ['טיסה ישירה', '4 לילות', 'מרכז היסטורי'], airport: 'PRG · פראג', hotel: 'Prague 1 · מרכז ותחבורה', weather: 'עיר, היסטוריה ואוכל', latitude: 50.0755, longitude: 14.4378, x: 39, y: 29 },
+  vienna: { id: 'vienna', city: 'וינה', country: 'אוסטריה', price: '', total: 'מחיר לתכנון לאדם', note: 'המחיר, הזמינות והתנאים מאומתים לפני התשלום', image: `${destinationAssetBase}city-vienna.webp`, tags: ['טיסה ישירה', '4 לילות', 'תרבות ומשפחות'], airport: 'VIE · וינה', hotel: 'Innere Stadt · מרכז ותחבורה', weather: 'עיר, תרבות וקצב רגוע', latitude: 48.2082, longitude: 16.3738, x: 41, y: 30 },
+  dubai: { id: 'dubai', city: 'דובאי', country: 'איחוד האמירויות', price: '', total: 'מחיר לתכנון לאדם', note: 'המחיר, הזמינות והתנאים מאומתים לפני התשלום', image: `${destinationAssetBase}city-dubai.webp`, tags: ['טיסה ישירה', 'סוף שבוע', 'עיר וחוף'], airport: 'DXB · דובאי', hotel: 'Creek · שוק ועיר עתיקה', weather: 'שמש ומלונות נופש', latitude: 25.2048, longitude: 55.2708, x: 59, y: 53 },
+  tokyo: { id: 'tokyo', city: 'טוקיו', country: 'יפן', price: '', total: 'מחיר לתכנון לאדם', note: 'המחיר, הזמינות והתנאים מאומתים לפני התשלום', image: `${destinationAssetBase}city-tokyo.webp`, tags: ['עד עצירה אחת', '10 לילות', 'מסלול עירוני'], airport: 'HND · טוקיו', hotel: 'Shinjuku · רכבות וחיי לילה', weather: 'עונות מובחנות', latitude: 35.6762, longitude: 139.6503, x: 84, y: 39 },
+  lisbon: { id: 'lisbon', city: 'ליסבון', country: 'פורטוגל', price: '', total: 'מחיר לתכנון לאדם', note: 'המחיר, הזמינות והתנאים מאומתים לפני התשלום', image: `${destinationAssetBase}city-lisbon.webp`, tags: ['7 לילות', 'עד עצירה אחת', 'עיר וחופים'], airport: 'LIS · ליסבון', hotel: 'Baixa · מרכז והליכה', weather: 'אקלים אטלנטי נוח', latitude: 38.7223, longitude: -9.1393, x: 29, y: 43 }
 };
 
 let destinationData = { ...fallbackDestinations };
@@ -1660,6 +1660,24 @@ function syncMapDestinationLinks(destination) {
   });
 }
 
+// Theme 1.43.3: until the discovery feed carries live deals, the result card's
+// price line is the real fare prices.php already printed on that destination's
+// pin (Aviasales, in the visitor's currency), or an honest ask for dates. The
+// demo discovery dataset never supplies an amount to the card.
+function resultCardFoundFare(destinationId) {
+  const empty = { price: '', headline: '', scope: '' };
+  const id = String(destinationId || '');
+  if (!id) return empty;
+  const pin = document.querySelector(`.price-pin[data-destination="${CSS.escape(id)}"][data-found-price]`);
+  const price = String(pin?.dataset?.foundPrice || '');
+  if (!price) return empty;
+  return {
+    price,
+    headline: String(pin.dataset.foundHeadline || price),
+    scope: String(pin.closest?.('[data-globe-3d]')?.dataset?.bookScopeNote || '')
+  };
+}
+
 function setActiveDestination(key, pin, motion = true) {
   const data = destinationData[key];
   if (!data) return;
@@ -1718,18 +1736,21 @@ function setActiveDestination(key, pin, motion = true) {
     : (snapshotStale && hasDealSnapshot
       ? [`${data.nights} לילות`, 'מחיר אחרון שנבדק', 'בדקו שוב לפני החלטה']
       : (data.tags?.length ? data.tags : ['מדריך ליעד', 'אזורי לינה', 'מסלולים אפשריים']));
+  const dealIsSupplierData = discoveryDataMode !== 'demo' && (hasLiveDealPrices || (snapshotStale && hasDealSnapshot));
+  const hotelIsSupplierData = discoveryDataMode !== 'demo' && (hasLiveHotelPrices || (snapshotStale && hasHotelSnapshot));
+  const foundFare = dealIsSupplierData ? null : resultCardFoundFare(key);
   const layerStates = {
     deals: {
       label: 'מחיר וזמינות',
-      total: hasLiveDealPrices || (snapshotStale && hasDealSnapshot) ? data.total : (data.total || 'מחיר לתכנון'),
-      price: data.price || 'בהצעה האישית',
-      note: hasLiveDealPrices
+      total: dealIsSupplierData ? data.total : (foundFare.price || 'מחיר לתכנון'),
+      price: dealIsSupplierData ? (data.price || 'בהצעה האישית') : (foundFare.headline || 'בחרו תאריכים'),
+      note: dealIsSupplierData && hasLiveDealPrices
         ? 'מחיר ההצעה התקבל מהספק במועד המצוין. זמינות, הרכב ותנאים יאומתו לפני אישור.'
-        : (snapshotStale && hasDealSnapshot ? 'זהו צילום הספק האחרון, לא הצעה נוכחית. נדרש אימות מחיר וזמינות מחדש.' : (data.note || 'המחיר, הזמינות והתנאים מאומתים לפני התשלום.'))
+        : (dealIsSupplierData ? 'זהו צילום הספק האחרון, לא הצעה נוכחית. נדרש אימות מחיר וזמינות מחדש.' : (foundFare.price && foundFare.scope ? foundFare.scope : 'המחיר, הזמינות והתנאים מאומתים לפני התשלום.'))
     },
     hotels: {
       label: 'לינה באזור הנכון',
-      total: hasLiveHotelPrices || (snapshotStale && hasHotelSnapshot) ? (data.hotelPrice || data.total) : (data.hotelPrice || 'תקציב לינה לתכנון'),
+      total: hotelIsSupplierData ? (data.hotelPrice || data.total) : 'תקציב לינה לתכנון',
       price: data.hotelArea || 'אזור לינה',
       note: hasLiveHotelPrices
         ? 'מחיר החדר התקבל מהספק במועד המצוין. מסים, מלאי, ביטול ותנאים יאומתו בהצעה מתוארכת.'
@@ -4930,7 +4951,7 @@ function mapDestinationWorkspaceItem(data) {
       : `${selectedRoute?.label || data.airportCode || 'יעד'} · ${data.hotelArea || 'אזור לינה לבחירה'} · תוכנית ${destinationPlanIntents[activePlanIntent]?.label || 'חכמה'}`,
     destination: data.city,
     route: selectedRoute ? `TLV → ${selectedRoute.label}` : `TLV → ${data.airportCode || data.city}`,
-    price_label: currentEntityPrice ? selectedEntity.price.formatted : (entityContext ? 'מחיר בהצעה האישית' : (currentDeal ? data.total : (data.price || 'בהצעה האישית'))),
+    price_label: currentEntityPrice ? selectedEntity.price.formatted : (entityContext ? 'מחיר בהצעה האישית' : (currentDeal ? data.total : 'בהצעה האישית')),
     price_amount: currentEntityPrice ? selectedEntity.price.amount : (entityContext ? 0 : (currentDeal ? data.totalAmount : 0)),
     currency: data.currency || 'USD',
     data_mode: currentEntityPrice ? 'live' : (entityContext ? 'editorial' : (currentDeal ? 'live' : 'editorial')),
@@ -11663,10 +11684,12 @@ function initExperienceDecisionMap() {
 // below the globe. Depth model: D0 orbit (existing previews), D1 first dive or
 // destination selection (hero + service chip row, globe yields height), D2
 // second dive on the same focus (full service board, globe docks smaller).
-// Truth rules: prices come only from existing planning data, always in the
-// 'החל מ-' form with one panel-level footnote; hub and free-point surfaces
-// never show a price. The dive store binds no wheel or scroll listeners.
-const diveStoreFootnoteText = 'המחירים להמחשה; המחיר הסופי מאומת לפני התשלום.';
+// Truth rules (theme 1.43.3): an amount, a lodging area or any other supplier
+// fact appears only from a supplier layer the current discovery snapshot marks
+// live, always in the 'החל מ-' form. While the discovery data_mode is demo the
+// board shows no amount, no sample lodging and no rating, so it needs no
+// illustration footnote. Hub and free-point surfaces never show a price. The
+// dive store binds no wheel or scroll listeners.
 const diveStoreServiceOrder = ['flights', 'accommodation', 'transfers', 'activities', 'dining', 'insurance', 'connectivity', 'equipment'];
 const diveStoreHubServiceOrder = ['flights', 'accommodation', 'connectivity', 'insurance'];
 const diveStoreServiceLabels = {
@@ -11875,15 +11898,22 @@ function diveDestinationHeroMeta(data) {
   return parts;
 }
 
+function diveSupplierLayerLive(data, layer) {
+  if (discoveryDataMode === 'demo' || !data?.liveLayers?.[layer]) return false;
+  return discoverySnapshotIsCurrent() || discoverySnapshotIsStale();
+}
+
 function diveDestinationCards(data) {
   const links = diveDestinationServiceLinks(data);
   const flightFact = data.flightDuration
     ? (data.airportDirect ? `טיסה ישירה, כ-${data.flightDuration} שעות` : `כ-${data.flightDuration} שעות, כולל עצירה`)
     : '';
   const transferMinutes = Number(data.transferMinutes);
+  const dealsLive = diveSupplierLayerLive(data, 'deals');
+  const hotelsLive = diveSupplierLayerLive(data, 'hotels');
   const facts = {
     flights: flightFact,
-    accommodation: data.hotelArea ? `אזור ${data.hotelArea}` : '',
+    accommodation: hotelsLive && data.hotelArea ? `אזור ${data.hotelArea}` : (data.city ? `לינה ב${data.city} לפי אזור והרכב` : ''),
     transfers: Number.isFinite(transferMinutes) && transferMinutes > 0 ? `כ-${transferMinutes} דקות מהשדה למרכז` : '',
     activities: '',
     dining: divePlanningModuleHeadline(data, 'dining'),
@@ -11891,8 +11921,8 @@ function diveDestinationCards(data) {
     connectivity: divePlanningModuleHeadline(data, 'connectivity'),
     equipment: divePlanningModuleHeadline(data, 'equipment')
   };
-  const flightPrice = divePriceParts(data.price);
-  const nightly = typeof data.hotelPrice === 'string' && /^[$€£₪][\d,.]+$/.test(data.hotelPrice.trim()) ? data.hotelPrice.trim() : '';
+  const flightPrice = dealsLive ? divePriceParts(data.price) : null;
+  const nightly = hotelsLive && typeof data.hotelPrice === 'string' && /^[$€£₪][\d,.]+$/.test(data.hotelPrice.trim()) ? data.hotelPrice.trim() : '';
   const prices = {
     flights: flightPrice ? { amount: flightPrice.amount, suffix: '' } : null,
     accommodation: nightly ? { amount: nightly, suffix: ' ללילה' } : null
@@ -11915,9 +11945,10 @@ function diveStoreRoutesForDestination(key) {
 
 function diveBundleCard(data, routes = []) {
   if (!data) return null;
-  // The bundle sample price may come only from the destination's existing
-  // planning-route insurance components; without that data no price renders.
-  const insuranceCosts = (Array.isArray(routes) ? routes : [])
+  // The bundle price may come only from the destination's route insurance
+  // components while those route prices are live supplier data; demo
+  // planning routes and missing data render no price.
+  const insuranceCosts = (diveSupplierLayerLive(data, 'routePrices') && Array.isArray(routes) ? routes : [])
     .map(route => Number(route?.costs?.insurance))
     .filter(value => Number.isFinite(value) && value > 0);
   const currency = diveCurrencySymbol((Array.isArray(routes) && routes[0]?.currency) || data.currency);
@@ -12071,7 +12102,6 @@ function renderGlobeDiveStore(revealPanel = false) {
   const chips = section.querySelector('[data-dive-chips]');
   const board = section.querySelector('[data-dive-board]');
   const nearby = section.querySelector('[data-dive-nearby]');
-  const footnote = section.querySelector('[data-dive-footnote]');
   const live = section.querySelector('[data-dive-live]');
   const state = globeDiveState;
   const destination = state.kind === 'destination' ? destinationData[state.key] : null;
@@ -12090,7 +12120,6 @@ function renderGlobeDiveStore(revealPanel = false) {
   renderDiveBreadcrumb(breadcrumb, diveBreadcrumbTrail(state));
   if (back) back.hidden = false;
 
-  let pricedLines = 0;
   let announcement = '';
   if (destination) {
     if (kicker) kicker.textContent = 'צלילה ליעד';
@@ -12108,7 +12137,6 @@ function renderGlobeDiveStore(revealPanel = false) {
           .concat([diveBundleCard(destination, diveStoreRoutesForDestination(destination.id))])
           .filter(Boolean)
           .map(renderDiveCard);
-        pricedLines = cards.filter(card => card.priced).length;
         board.replaceChildren(...cards.map(card => card.element));
         board.hidden = false;
       }
@@ -12193,9 +12221,6 @@ function renderGlobeDiveStore(revealPanel = false) {
     announcement = 'הנקודה נפתחה מתחת לגלובוס עם היעדים הקרובים אליה.';
   }
 
-  // One footnote per panel: it appears only when at least one sample price is
-  // visible, and no card carries its own disclaimer.
-  if (footnote) footnote.hidden = pricedLines === 0;
   if (live && announcement) live.textContent = announcement;
   renderIcons();
   if (revealPanel && typeof section.scrollIntoView === 'function') {

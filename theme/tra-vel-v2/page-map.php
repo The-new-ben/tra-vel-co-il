@@ -137,7 +137,7 @@ $default_map_airport = sanitize_text_field( $default_map_data['airport']['code']
 								? sprintf( '%1$s, %2$s', $destination_city, tra_vel_v2_found_price_headline( $found_price ) )
 								: '';
 							?>
-							<button class="price-pin pin-<?php echo esc_attr( $destination_id ); ?><?php echo $is_default_destination ? ' is-active' : ''; ?>" data-destination="<?php echo esc_attr( $destination_id ); ?>" data-latitude="<?php echo esc_attr( $latitude ); ?>" data-longitude="<?php echo esc_attr( $longitude ); ?>"<?php echo $found_price_tag ? ' data-found-price="' . esc_attr( $found_price_tag ) . '"' : ''; ?><?php echo ( $found_price_tag && ! empty( $found_price['deep_link'] ) ) ? ' data-book-link="' . esc_url( $found_price['deep_link'] ) . '"' : ''; ?><?php echo $pin_label ? ' aria-label="' . esc_attr( $pin_label ) . '"' : ''; ?> aria-pressed="<?php echo $is_default_destination ? 'true' : 'false'; ?>" type="button"><?php echo esc_html( $destination_city ); ?></button>
+							<button class="price-pin pin-<?php echo esc_attr( $destination_id ); ?><?php echo $is_default_destination ? ' is-active' : ''; ?>" data-destination="<?php echo esc_attr( $destination_id ); ?>" data-latitude="<?php echo esc_attr( $latitude ); ?>" data-longitude="<?php echo esc_attr( $longitude ); ?>"<?php echo $found_price_tag ? ' data-found-price="' . esc_attr( $found_price_tag ) . '"' : ''; ?><?php echo ( $found_price_tag && ! empty( $found_price['deep_link'] ) ) ? ' data-book-link="' . esc_url( $found_price['deep_link'] ) . '"' : ''; ?><?php echo tra_vel_v2_found_price_pin_attributes( $found_price ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every attribute is escaped by the helper. ?><?php echo $pin_label ? ' aria-label="' . esc_attr( $pin_label ) . '"' : ''; ?> aria-pressed="<?php echo $is_default_destination ? 'true' : 'false'; ?>" type="button"><?php echo esc_html( $destination_city ); ?></button>
 						<?php endforeach; ?>
 						<?php foreach ( $map_exploration_hubs as $exploration_hub ) :
 							$hub_id        = sanitize_key( $exploration_hub['id'] ?? '' );
@@ -183,7 +183,6 @@ $default_map_airport = sanitize_text_field( $default_map_data['airport']['code']
 				<div class="dive-chip-row" data-dive-chips role="list" aria-label="<?php esc_attr_e( 'חלקי החופשה לנקודה שנבחרה', 'tra-vel-v2' ); ?>" hidden></div>
 				<div class="dive-board" data-dive-board hidden></div>
 				<div class="dive-nearby" data-dive-nearby hidden></div>
-				<p class="dive-footnote" data-dive-footnote hidden><?php esc_html_e( 'המחירים להמחשה; המחיר הסופי מאומת לפני התשלום.', 'tra-vel-v2' ); ?></p>
 				<span class="sr-only" data-dive-live role="status" aria-live="polite" aria-atomic="true"></span>
 			</section>
 			<nav class="map-destination-index" data-map-destination-index aria-label="<?php esc_attr_e( 'בחירת יעד ללא שימוש בגלובוס', 'tra-vel-v2' ); ?>">

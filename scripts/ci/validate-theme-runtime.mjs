@@ -3342,11 +3342,26 @@ assert.ok(runtimeNearest.every(entry => Number.isInteger(entry.distanceKm) && en
 assert.deepEqual(runtimeJson(`diveBreadcrumbTrail({depth:1, kind:'destination', key:'bangkok'})`), ['עולם', 'תאילנד', 'בנגקוק'], 'The breadcrumb must read world, country, city for a destination dive.');
 assert.deepEqual(runtimeJson(`diveBreadcrumbTrail({depth:1, kind:'map_point', key:'point:1.0:1.0'})`), ['עולם', 'נקודה על הגלובוס'], 'An arbitrary point must stay an honest globe point in the breadcrumb.');
 assert.equal(runtimeJson(`diveBundleCard(destinationData.bangkok, []).price`), null, 'Without planning-route insurance data the travel-kit bundle must not show a price.');
-assert.equal(runtimeJson(`diveBundleCard(destinationData.bangkok, [{currency:'USD', costs:{insurance:72}}, {currency:'USD', costs:{insurance:85}}]).price.amount`), '$72', 'The bundle sample price must be the minimum existing route insurance component.');
+assert.equal(runtimeJson(`diveBundleCard(destinationData.bangkok, [{currency:'USD', costs:{insurance:72}}, {currency:'USD', costs:{insurance:85}}]).price`), null, 'While the discovery data is demo, the travel-kit bundle must not show a route insurance amount.');
+vm.runInContext(`
+  discoveryDataMode = 'live';
+  discoveryFreshness = 'current';
+  discoveryCacheState = 'fresh';
+  destinationData.bangkok.liveLayers = {deals:false, hotels:false, airports:false, airportDetails:false, weather:false, routePrices:true, routeTotal:false};
+`, context);
+assert.equal(runtimeJson(`diveBundleCard(destinationData.bangkok, [{currency:'USD', costs:{insurance:72}}, {currency:'USD', costs:{insurance:85}}]).price.amount`), '$72', 'With live route prices the bundle price must be the minimum route insurance component.');
+vm.runInContext(`
+  discoveryDataMode = 'demo';
+  discoveryFreshness = 'fallback';
+  discoveryCacheState = 'degraded_fallback';
+  delete destinationData.bangkok.liveLayers;
+`, context);
 assert.equal(runtimeJson(`divePriceParts('החל מ-$214').amount`), '$214', 'Sample prices must parse only from the החל מ- form.');
 assert.equal(runtimeJson(`divePriceParts('$214')`), null, 'A bare amount without the החל מ- form must never render as a dive price.');
 assert.equal(runtimeJson(`diveHubCards(explorationHubData.larnaca).every(card => card.price === null)`), true, 'Hub dive cards must never carry a price before live search.');
-assert.equal(runtimeJson('diveStoreFootnoteText'), 'המחירים להמחשה; המחיר הסופי מאומת לפני התשלום.', 'The dive store must keep its canonical single price footnote.');
+assert.equal(vm.runInContext('typeof diveStoreFootnoteText', context), 'undefined', 'The retired illustration footnote must not come back to the dive store.');
+assert.equal(runtimeJson(`diveDestinationCards(destinationData.budapest).every(card => card.price === null)`), true, 'While the discovery data is demo, no dive card may carry an amount.');
+assert.equal(runtimeJson(`diveDestinationCards(destinationData.budapest).find(card => card.id === 'accommodation').fact`), 'לינה בבודפשט לפי אזור והרכב', 'While the discovery data is demo, the lodging card must show a neutral line, never the sample lodging area.');
 vm.runInContext('destinationData = { ...fallbackDestinations }; explorationHubData = {};', context);
 
 console.log('Tra-Vel animated journey runtime checks passed.');

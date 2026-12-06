@@ -3,7 +3,9 @@
 // Loads the production client into a stub DOM and drives the dive store end
 // to end: D1/D2 depth transitions, point-type routing, nearest-three
 // computation, breadcrumb and back behavior, globe height yielding, and the
-// single truthful price footnote. Run with: node scripts/ci/validate-dive-store-behavior.mjs
+// theme 1.43.3 truth rule: no amount, sample lodging or rating while the
+// discovery data is demo, and no illustration footnote at all.
+// Run with: node scripts/ci/validate-dive-store-behavior.mjs
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -217,10 +219,10 @@ assert.deepEqual(nearest.map(entry => ({ id: entry.id, distanceKm: entry.distanc
 assert.deepEqual(runtime('nearestCuratedDestinations({latitude:999, longitude:0}, destinationData, 3)'), [],
   'Invalid coordinates must not produce nearest suggestions.');
 
-// --- Rendered surface: chips, board, breadcrumb, footnote singleton ---------
+// --- Rendered surface: chips, board, breadcrumb, no footnote ---------------
 const section = new FakeElement('section');
 const parts = {};
-for (const name of ['breadcrumb', 'back', 'kicker', 'title', 'meta', 'chips', 'board', 'nearby', 'footnote', 'live']) {
+for (const name of ['breadcrumb', 'back', 'kicker', 'title', 'meta', 'chips', 'board', 'nearby', 'live']) {
   parts[name] = new FakeElement(name === 'back' ? 'button' : 'div');
   section.queries.set(`[data-dive-${name}]`, parts[name]);
 }
@@ -265,9 +267,8 @@ assert.ok(parts.chips.children[0].href.includes('/flights/') && parts.chips.chil
   'The flights chip must reuse the exact vertical link pattern with the airport code.');
 assert.ok(collectText(parts.breadcrumb).includes('עולם') && collectText(parts.breadcrumb).includes('בודפשט') && collectText(parts.breadcrumb).includes('הונגריה'),
   'The breadcrumb must read world, country, city.');
-assert.equal(parts.footnote.hidden, true, 'No price is visible at D1, so the footnote must stay hidden.');
 
-// D2 destination dive: full board, bundle card, single footnote.
+// D2 destination dive on demo data: full board, bundle card, no amounts.
 dispatchSelect({ selectionKind: 'destination', supported: true, nearestDestination: 'budapest', latitude: 47.4979, longitude: 19.0402 }, true);
 assert.equal(section.dataset.diveDepth, '2');
 assert.equal(worldCanvas.dataset.diveDepth, '2', 'The globe must dock smaller at D2.');
@@ -277,16 +278,13 @@ assert.equal(parts.board.hidden, false);
 assert.equal(parts.board.children.length, 9, 'The destination board must hold eight service cards plus the pinned bundle card.');
 const bundleCard = parts.board.children[8];
 assert.equal(bundleCard.dataset.diveCard, 'travel-kit', 'The ninth card must be the pinned travel-kit bundle.');
-const bundleText = collectText(bundleCard);
-assert.ok(bundleText.includes('החל מ-'), 'The bundle sample price must use the החל מ- form.');
-assert.ok(bundleText.includes('$38'), 'The Budapest bundle price must be the minimum route insurance component from the demo data.');
 const boardText = collectText(parts.board);
-assert.ok(boardText.includes('District V'), 'The hotels card must use the hotel area name from the discovery data.');
-assert.equal(boardText.includes('להמחשה'), false, 'No card may carry its own disclaimer; the panel footnote is the only one.');
-assert.equal(parts.footnote.hidden, false, 'Sample prices are visible at destination D2, so the single footnote must show.');
-const boardBdis = collectNodes(parts.board).filter(node => node.tagName === 'BDI');
-assert.ok(boardBdis.length >= 3 && boardBdis.every(node => node.getAttribute('dir') === 'ltr'),
-  'Every board amount must be isolated in an LTR bdi.');
+assert.equal(/[$€£₪]\s?\d|החל מ-/.test(boardText), false, 'A demo board must show no amount at all.');
+assert.equal(boardText.includes('District V'), false, 'A demo board must not show the sample lodging area.');
+assert.equal(/\d\.\d\s?★|★\s?\d/.test(boardText), false, 'A demo board must not show a rating.');
+assert.ok(boardText.includes('לינה בבודפשט לפי אזור והרכב'), 'The lodging card must show the neutral line instead of the sample lodging.');
+assert.equal(boardText.includes('להמחשה'), false, 'No card may carry an illustration disclaimer.');
+assert.equal(collectNodes(parts.board).some(node => node.tagName === 'BDI'), false, 'A demo board renders no amount, so it holds no amount bdi.');
 
 // Back: one level up, globe height restored, camera zoomed out via existing zoom.
 documentStub.dispatchEvent({ type: 'keydown', key: 'Escape' });
@@ -310,7 +308,6 @@ assert.equal(parts.board.children.length, 5, 'The hub board must hold the banner
 const hubBoardText = collectText(parts.board);
 assert.ok(hubBoardText.includes('דברו עם המתכנן'), 'The hub board must carry the planner banner CTA.');
 assert.equal(/[$€£₪]\d/.test(hubBoardText), false, 'The hub board must never show a price before live search.');
-assert.equal(parts.footnote.hidden, true, 'Without visible prices the footnote must stay hidden on the hub board.');
 assert.equal(parts.nearby.hidden, false, 'The hub board must offer the nearest curated destinations.');
 const nearbyButtons = parts.nearby.children.filter(child => typeof child !== 'string' && child.dataset?.diveNearbyDestination);
 assert.equal(nearbyButtons.length, 3, 'Exactly three nearest curated destinations must be offered.');
@@ -346,10 +343,23 @@ documentStub.dispatchEvent({ type: 'click', target: nearbyTarget });
 assert.equal(section.dataset.diveDepth, '1');
 assert.ok(collectText(parts.title).includes('אתונה'), 'A nearest-destination chip must swap the panel to that destination.');
 
-// Footnote singleton: the disclosure text lives once in the client source and
-// never inside a rendered card.
-assert.equal(appSource.split('המחירים להמחשה').length - 1, 1, 'The price disclosure must exist exactly once in the client.');
-assert.equal(runtime('diveStoreFootnoteText'), 'המחירים להמחשה; המחיר הסופי מאומת לפני התשלום.');
+// Live supplier layers: amounts may appear, in the החל מ- form inside an LTR
+// bdi, and the panel still carries no illustration footnote.
+vm.runInContext(`
+  discoveryDataMode = 'live';
+  discoveryFreshness = 'current';
+  discoveryCacheState = 'fresh';
+  destinationData.budapest.liveLayers = { deals: true, hotels: true, airports: false, airportDetails: false, weather: false, routePrices: true, routeTotal: false };
+`, context);
+dispatchSelect({ selectionKind: 'destination', supported: true, nearestDestination: 'budapest', latitude: 47.4979, longitude: 19.0402 }, true);
+dispatchSelect({ selectionKind: 'destination', supported: true, nearestDestination: 'budapest', latitude: 47.4979, longitude: 19.0402 }, true);
+assert.equal(section.dataset.diveDepth, '2');
+const liveBoardText = collectText(parts.board);
+assert.ok(collectText(parts.board.children[8]).includes('$38'), 'With live route prices the bundle shows the minimum route insurance component.');
+assert.ok(liveBoardText.includes('District V'), 'With a live hotel layer the lodging card may name the area.');
+const liveBdis = collectNodes(parts.board).filter(node => node.tagName === 'BDI');
+assert.ok(liveBdis.length >= 2 && liveBdis.every(node => node.getAttribute('dir') === 'ltr'), 'Every live board amount must be isolated in an LTR bdi.');
+assert.equal(appSource.includes('להמחשה') || appSource.includes('diveStoreFootnoteText'), false, 'The retired illustration footnote must not exist in the client.');
 
 // Globe-side dive contract: the dive publishes one selection and the lone tap
 // preview waits out the double-tap window.
@@ -358,4 +368,4 @@ assert.match(globeSource, /const TAP_PREVIEW_DELAY_MS = DOUBLE_TAP_WINDOW_MS;/);
 assert.match(globeSource, /const NEAR_LOD_DISTANCE = 3\.0;/);
 assert.doesNotMatch(globeSource, /addEventListener\(\s*['"](?:wheel|mousewheel|scroll|touchmove)['"]/);
 
-console.log('Tra-Vel dive-store behavioral harness passed (depth model, point routing, nearest-three, breadcrumb/back, footnote singleton).');
+console.log('Tra-Vel dive-store behavioral harness passed (depth model, point routing, nearest-three, breadcrumb/back, no demo amounts, no footnote).');

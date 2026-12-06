@@ -1503,13 +1503,18 @@
       book.hidden = true;
       const bookPrice = document.createElement('p');
       bookPrice.className = 'globe-arrival-card-book-price';
+      // Theme 1.43.3: where and when the fare was found, in the existing
+      // scope-line style. Filled only from the pin's server-rendered
+      // data-found-provider and data-found-freshness attributes.
+      const bookSource = document.createElement('p');
+      bookSource.className = 'globe-arrival-card-book-scope globe-arrival-card-book-source';
       const bookScope = document.createElement('p');
       bookScope.className = 'globe-arrival-card-book-scope';
       const bookCta = document.createElement('a');
       bookCta.className = 'globe-arrival-card-book-cta';
       bookCta.target = '_blank';
       bookCta.rel = 'sponsored nofollow noopener';
-      book.append(bookPrice, bookScope, bookCta);
+      book.append(bookPrice, bookSource, bookScope, bookCta);
       const links = document.createElement('div');
       links.className = 'globe-arrival-card-links';
       const mapLink = document.createElement('a');
@@ -1533,7 +1538,7 @@
       });
       root.append(card);
       arrivalCard = card;
-      arrivalCardParts = { title, subtitle, mapLink, detailsLink, book, bookPrice, bookScope, bookCta };
+      arrivalCardParts = { title, subtitle, mapLink, detailsLink, book, bookPrice, bookSource, bookScope, bookCta };
       return card;
     }
 
@@ -1585,11 +1590,15 @@
     function renderArrivalCardBook(parts, detail) {
       let link = '';
       let price = '';
+      let provider = '';
+      let freshness = '';
       if (detail.selectionKind === 'destination' && detail.nearestDestination) {
         const pin = root.querySelector(`.price-pin[data-destination="${CSS.escape(detail.nearestDestination)}"]`);
         if (pin) {
           link = String(pin.dataset.bookLink || '');
           price = String(pin.dataset.foundPrice || '');
+          provider = String(pin.dataset.foundProvider || '');
+          freshness = String(pin.dataset.foundFreshness || '');
         }
       }
       if (!link) {
@@ -1598,6 +1607,10 @@
         return;
       }
       parts.bookPrice.textContent = price;
+      // Provider and found-on line: a missing value is left out, never guessed.
+      const source = [provider ? `מקור: ${provider}` : '', freshness].filter(Boolean).join(' · ');
+      parts.bookSource.textContent = source;
+      parts.bookSource.hidden = !source;
       parts.bookScope.textContent = String(root.dataset.bookScopeNote || '');
       parts.bookCta.setAttribute('href', link);
       parts.bookCta.textContent = String(root.dataset.bookCtaLabel || '');
