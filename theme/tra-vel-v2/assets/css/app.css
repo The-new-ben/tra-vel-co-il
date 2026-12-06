@@ -4413,3 +4413,47 @@ html.is-trip-takeover-open { overflow: hidden; }
   .globe-premium-upgrade, .globe-premium-stage, .is-premium-planet-active canvas[data-globe-canvas] { transition: none !important; }
   .globe-premium-chip-dot { animation: none !important; }
 }
+
+/* Sourced cost table inside a destination guide (theme 1.44.0). Every number
+   carries its source and date in the same row, a cost we have no licensed
+   source for is written in words, and numbers and flight codes stay isolated
+   left to right inside the right to left copy. Under 600px each row becomes
+   one card (what, what we found, source and date) and the table never
+   scrolls sideways. */
+.cost-table { min-width: 0; margin: 22px 0 34px; padding: 22px 24px 18px; display: grid; gap: 14px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); box-shadow: 0 14px 35px rgba(4,20,27,.06); }
+.article-prose .cost-table h3 { margin: 0; color: var(--ink); font-size: 24px; line-height: 1.25; letter-spacing: -.4px; }
+.article-prose .cost-table-lead { margin: 0; color: var(--ink); font-size: 17px; line-height: 1.7; }
+.article-prose .cost-table-note { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.65; }
+.cost-num { direction: ltr; unicode-bidi: isolate; white-space: nowrap; font-family: 'Manrope', 'Heebo', sans-serif; font-weight: 800; font-variant-numeric: tabular-nums; }
+.cost-num.cost-codes { white-space: normal; font-weight: 700; letter-spacing: .2px; }
+.cost-table-grid { width: 100%; border-collapse: collapse; text-align: right; font-size: 15px; line-height: 1.5; }
+.cost-table-grid th, .cost-table-grid td { padding: 12px 10px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; }
+.cost-table-grid thead th { padding-top: 4px; color: var(--muted); font-size: 12.5px; font-weight: 700; border-bottom: 2px solid var(--ink); }
+.cost-table-grid thead th:nth-child(1) { width: 28%; }
+.cost-table-grid thead th:nth-child(2) { width: 38%; }
+.cost-table-grid tbody th { color: var(--ink); font-weight: 500; }
+.cost-row.is-live { background: rgba(8,117,201,.07); }
+.cost-row.is-live .cost-cell-what strong { font-weight: 800; }
+.cost-cell-found { color: var(--ink); }
+.cost-row.is-live .cost-cell-found > .cost-num { font-size: 18px; }
+.cost-aside { display: block; margin-top: 3px; color: var(--muted); font-size: 12.5px; font-weight: 500; line-height: 1.45; }
+.cost-cell-source { color: #465b61; font-size: 13.5px; }
+.cost-date { color: var(--muted); font-size: 12.5px; }
+.cost-date .cost-num { font-weight: 600; }
+.cost-table a { color: var(--blue); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.cost-table a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+.cost-row.is-unpriced th, .cost-row.is-unpriced td { color: var(--muted); }
+.cost-cell-words { font-size: 14.5px; }
+@media (max-width: 600px) {
+  .cost-table { gap: 12px; padding: 16px; border-radius: 16px; }
+  .article-prose .cost-table h3 { font-size: 21px; }
+  .article-prose .cost-table-lead { font-size: 16px; }
+  .cost-table-grid thead { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  .cost-table-grid, .cost-table-grid tbody { display: block; width: 100%; }
+  .cost-table-grid tr { display: grid; grid-template-columns: minmax(0,1fr); gap: 4px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .cost-table-grid tbody tr:last-child { border-bottom: 0; }
+  .cost-row.is-live { padding: 12px 10px; border-radius: 12px; }
+  .cost-table-grid th, .cost-table-grid td { display: block; min-width: 0; padding: 0; border: 0; }
+  .cost-table-grid tbody th { font-weight: 800; }
+  .cost-row.is-live .cost-cell-found > .cost-num { font-size: 22px; }
+}
