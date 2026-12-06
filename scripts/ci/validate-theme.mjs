@@ -833,6 +833,16 @@ for (const marker of ['data-directory-styles', 'tra_vel_v2_pillar_configs()', 't
   for (const marker of ["'insurance' === ( $context['vertical'] ?? '' )", 'שלום, יש לי שאלה על המידע בעמוד ביטוח הנסיעות של Tra-Vel.', 'אשמח להבין מה לבדוק בפוליסה לפני שאני פונה למבטח.']) {
     if (!whatsappProvider.includes(marker)) failures.push(`WhatsApp insurance message is missing ${marker}.`);
   }
+  const insuranceFactsSource = readFileSync(join(themeRoot, 'inc/insurance-facts.php'), 'utf8');
+  for (const marker of ["function tra_vel_v2_insurance_public_title()", "is_page( 'travel-insurance' )", "add_filter( 'wpseo_title', 'tra_vel_v2_insurance_plugin_title', 30 );", "add_filter( 'document_title_parts', 'tra_vel_v2_insurance_document_title_parts', 20 );"]) {
+    if (!insuranceFactsSource.includes(marker)) failures.push(`Insurance page title filter is missing ${marker}.`);
+  }
+  if (!experiencePage.includes("'title'       => 'ביטוח נסיעות לחו\"ל: מה כולל ביטוח בסיסי, ומה בודקים לפני שקונים'")) failures.push('The insurance H1 lost its searched head phrase.');
+  for (const [name, source] of [['page-experience.php', experiencePage], ['inc/insurance-facts.php', insuranceFactsSource]]) {
+    for (const banned of ['הביטוח הזול', 'הכי זול', 'הצעת מחיר לביטוח']) {
+      if (source.includes(banned)) failures.push(`${name} makes a price or quote promise on the insurance page: ${banned}`);
+    }
+  }
 }
 
 const guideRuntimeSource = readFileSync(join(themeRoot, 'inc/guides.php'), 'utf8');

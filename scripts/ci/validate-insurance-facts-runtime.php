@@ -52,6 +52,17 @@ function esc_attr( $text ) { return htmlspecialchars( (string) $text, ENT_QUOTES
 function __( $text ) { return $text; }
 function esc_html__( $text ) { return esc_html( $text ); }
 function home_url( $path = '/' ) { return 'https://tra-vel.test' . ( '/' === $path ? '/' : '/' . ltrim( (string) $path, '/' ) ); }
+$test_filters        = array();
+$test_insurance_page = false;
+function add_filter( $tag, $callback, $priority = 10 ) {
+	global $test_filters;
+	$test_filters[] = array( $tag, $callback, $priority );
+	return true;
+}
+function is_page( $page = '' ) {
+	global $test_insurance_page;
+	return $test_insurance_page && 'travel-insurance' === $page;
+}
 
 require_once TRA_VEL_V2_PATH . '/inc/insurance-facts.php';
 
@@ -404,6 +415,29 @@ $fixture_path             = use_fixture( $fixture );
 check( '' === render_block(), 'A file with an unknown schema version must render nothing.' );
 unlink( $fixture_path );
 $test_data_path = '';
+
+// Theme 1.44.4: the search-facing title belongs to /travel-insurance/ only.
+$test_insurance_page = false;
+check( '' === tra_vel_v2_insurance_public_title(), 'The insurance title must not apply outside /travel-insurance/.' );
+check( 'Other page' === tra_vel_v2_insurance_plugin_title( 'Other page' ), 'Yoast titles of other pages must pass through unchanged.' );
+check( array( 'title' => 'Other' ) === tra_vel_v2_insurance_document_title_parts( array( 'title' => 'Other' ) ), 'Core title parts of other pages must pass through unchanged.' );
+$test_insurance_page = true;
+$insurance_title     = tra_vel_v2_insurance_public_title();
+check( 0 === strpos( $insurance_title, 'ביטוח נסיעות לחו"ל' ), 'The insurance title must open with the searched head phrase.' );
+check( $insurance_title . ' | Tra-Vel' === tra_vel_v2_insurance_plugin_title( 'ביטוח נסיעות - Tra-Vel' ), 'Yoast must carry the insurance title with the site name.' );
+$insurance_parts = tra_vel_v2_insurance_document_title_parts( array( 'title' => 'ביטוח נסיעות', 'site' => 'Tra-Vel' ) );
+check( $insurance_title === $insurance_parts['title'] && 'Tra-Vel' === $insurance_parts['site'], 'Core title parts must carry the insurance title and keep the site name.' );
+foreach ( array( 'זול', 'הצעת מחיר', 'הצעה' ) as $test_banned ) {
+	check( false === strpos( $insurance_title, $test_banned ), 'The insurance title must not promise a price or a quote: ' . $test_banned );
+}
+$test_insurance_page = false;
+foreach ( array( array( 'document_title_parts', 'tra_vel_v2_insurance_document_title_parts' ), array( 'wpseo_title', 'tra_vel_v2_insurance_plugin_title' ), array( 'wpseo_opengraph_title', 'tra_vel_v2_insurance_plugin_title' ), array( 'wpseo_twitter_title', 'tra_vel_v2_insurance_plugin_title' ) ) as $test_hook ) {
+	$test_hooked = false;
+	foreach ( $test_filters as $test_filter ) {
+		$test_hooked = $test_hooked || ( $test_hook[0] === $test_filter[0] && $test_hook[1] === $test_filter[1] );
+	}
+	check( $test_hooked, 'The insurance title is not hooked to ' . $test_hook[0] . '.' );
+}
 
 if ( $test_failures ) {
 	fwrite( STDERR, "Tra-Vel insurance facts runtime validation failed:\n" );
