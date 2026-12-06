@@ -1503,7 +1503,7 @@
       book.hidden = true;
       const bookPrice = document.createElement('p');
       bookPrice.className = 'globe-arrival-card-book-price';
-      // Theme 1.43.3: where and when the fare was found, in the existing
+      // Theme 1.44.1: where and when the fare was found, in the existing
       // scope-line style. Filled only from the pin's server-rendered
       // data-found-provider and data-found-freshness attributes.
       const bookSource = document.createElement('p');

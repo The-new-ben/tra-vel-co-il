@@ -1461,7 +1461,7 @@ function tra_vel_v2_found_price_pin_label( $price ) {
 }
 
 /**
- * The supplier a found price was observed at (theme 1.43.3).
+ * The supplier a found price was observed at (theme 1.44.1).
  *
  * Proven by the record itself, never assumed: tra_vel_v2_price_deep_link()
  * only ever builds links on the Aviasales booking origin, so a record whose
@@ -1481,7 +1481,7 @@ function tra_vel_v2_found_price_provider( $price ) {
 
 /**
  * The extra pin attributes the selected-pin card and the result card read
- * (theme 1.43.3): the headline line, the provider and the found-on line.
+ * (theme 1.44.1): the headline line, the provider and the found-on line.
  *
  * Every value comes from the same cached record as data-found-price. The
  * found-on line is tra_vel_v2_found_price_freshness(), so its date is the

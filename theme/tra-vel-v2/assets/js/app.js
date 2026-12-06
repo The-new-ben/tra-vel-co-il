@@ -1660,7 +1660,7 @@ function syncMapDestinationLinks(destination) {
   });
 }
 
-// Theme 1.43.3: until the discovery feed carries live deals, the result card's
+// Theme 1.44.1: until the discovery feed carries live deals, the result card's
 // price line is the real fare prices.php already printed on that destination's
 // pin (Aviasales, in the visitor's currency), or an honest ask for dates. The
 // demo discovery dataset never supplies an amount to the card.
@@ -11734,7 +11734,7 @@ function initExperienceDecisionMap() {
 // below the globe. Depth model: D0 orbit (existing previews), D1 first dive or
 // destination selection (hero + service chip row, globe yields height), D2
 // second dive on the same focus (full service board, globe docks smaller).
-// Truth rules (theme 1.43.3): an amount, a lodging area or any other supplier
+// Truth rules (theme 1.44.1): an amount, a lodging area or any other supplier
 // fact appears only from a supplier layer the current discovery snapshot marks
 // live, always in the 'החל מ-' form. While the discovery data_mode is demo the
 // board shows no amount, no sample lodging and no rating, so it needs no

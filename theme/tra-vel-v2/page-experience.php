@@ -453,7 +453,7 @@ if ( $is_ai_planner ) {
 	if ( isset( $_GET['origin'] ) && is_string( $_GET['origin'] ) ) {
 		$carried_context[] = sprintf( __( 'יציאה מ-%s', 'tra-vel-v2' ), $requested_origin_code );
 	}
-	// Theme 1.43.3: the example sentence is a hint, never a value the traveler
+	// Theme 1.44.1: the example sentence is a hint, never a value the traveler
 	// would send. It moves to the placeholder; prompts built from the
 	// traveler's own choices (destination, map point, surprise, trip details)
 	// stay the value.

@@ -3,7 +3,7 @@
 // Loads the production client into a stub DOM and drives the dive store end
 // to end: D1/D2 depth transitions, point-type routing, nearest-three
 // computation, breadcrumb and back behavior, globe height yielding, and the
-// theme 1.43.3 truth rule: no amount, sample lodging or rating while the
+// theme 1.44.1 truth rule: no amount, sample lodging or rating while the
 // discovery data is demo, and no illustration footnote at all.
 // Run with: node scripts/ci/validate-dive-store-behavior.mjs
 import assert from 'node:assert/strict';

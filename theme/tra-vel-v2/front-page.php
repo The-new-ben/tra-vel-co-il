@@ -39,7 +39,7 @@ $home_default_label = trim( $home_default_city . ( $home_default_country ? ', ' 
 $home_default_airport = sanitize_text_field( $home_default_data['airport']['code'] ?? '' );
 $home_default_image = sanitize_file_name( $home_default_data['image'] ?? 'earth-blue-marble.jpg' );
 $home_found_prices = function_exists( 'tra_vel_v2_get_all_destination_prices' ) ? tra_vel_v2_get_all_destination_prices() : array();
-// Theme 1.43.3: the result card shows the same real fare as the default pin
+// Theme 1.44.1: the result card shows the same real fare as the default pin
 // (prices.php, Aviasales), or asks for dates. The demo discovery dataset never
 // supplies an amount to this page.
 $home_default_found = isset( $home_found_prices[ $home_default_destination ] ) && is_array( $home_found_prices[ $home_default_destination ] ) ? $home_found_prices[ $home_default_destination ] : null;
