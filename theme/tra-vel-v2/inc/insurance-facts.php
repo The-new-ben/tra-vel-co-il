@@ -822,3 +822,48 @@ function tra_vel_v2_insurance_facts_markup( $data = null ) {
 function tra_vel_v2_insurance_facts_render() {
 	echo tra_vel_v2_insurance_facts_markup(); // Built from escaped parts above.
 }
+
+/**
+ * Search-facing title of /travel-insurance/ (theme 1.44.4).
+ *
+ * Wording from the coordinator's own Google Israel search of 6.12.2026: the
+ * head phrase is "ביטוח נסיעות לחו\"ל" and Google suggests "מה כולל ביטוח
+ * נסיעות בסיסי". Informational only: no quote, sale or brokering promise.
+ * Previous title: the WordPress page title "ביטוח נסיעות" through Yoast
+ * ("ביטוח נסיעות - Tra-Vel"). Returning '' restores it.
+ *
+ * @return string
+ */
+function tra_vel_v2_insurance_public_title() {
+	if ( ! is_page( 'travel-insurance' ) ) {
+		return '';
+	}
+
+	return __( 'ביטוח נסיעות לחו"ל: מה כולל ביטוח בסיסי ואיך משווים', 'tra-vel-v2' );
+}
+
+/**
+ * Give /travel-insurance/ its search-facing document title.
+ *
+ * @param array<string, string> $parts Generated document title parts.
+ * @return array<string, string>
+ */
+function tra_vel_v2_insurance_document_title_parts( $parts ) {
+	$title = tra_vel_v2_insurance_public_title();
+	if ( '' !== $title ) {
+		$parts['title'] = $title;
+	}
+
+	return $parts;
+}
+add_filter( 'document_title_parts', 'tra_vel_v2_insurance_document_title_parts', 20 );
+
+/** Carry the same title through Yoast, which bypasses core title parts. */
+function tra_vel_v2_insurance_plugin_title( $title ) {
+	$insurance_title = tra_vel_v2_insurance_public_title();
+
+	return '' !== $insurance_title ? $insurance_title . ' | Tra-Vel' : $title;
+}
+add_filter( 'wpseo_title', 'tra_vel_v2_insurance_plugin_title', 30 );
+add_filter( 'wpseo_opengraph_title', 'tra_vel_v2_insurance_plugin_title', 30 );
+add_filter( 'wpseo_twitter_title', 'tra_vel_v2_insurance_plugin_title', 30 );
