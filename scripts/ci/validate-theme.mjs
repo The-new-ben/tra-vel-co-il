@@ -1296,6 +1296,9 @@ if (!handoffController.includes('allowed_hosts')) failures.push('Supplier handof
 
 const experiencePage = readFileSync(join(themeRoot, 'page-experience.php'), 'utf8');
 if (!experiencePage.includes('$agent_destination') || !experiencePage.includes('$agent_intents') || !experiencePage.includes('esc_textarea( $agent_prompt )')) failures.push('Destination-to-agent handoff cannot safely prefill the private AI request.');
+// Theme 1.44.1: on /ai-planner/ the example sentence is a hint in the
+// placeholder; the textarea value holds only what the traveler chose.
+if (!experiencePage.includes("$agent_prompt === $experience['prompt']") || !experiencePage.includes("' placeholder=\"' . esc_attr( $agent_prompt_placeholder ) . '\"'")) failures.push('The /ai-planner/ example sentence must be the textarea placeholder, never its value.');
 for (const marker of ['$experience_destination_catalog', '$experience_selected_destination', '$experience_destination_options', 'data-context-supported="<?php echo $experience_context_supported', 'data-selected-destination="<?php echo $experience_context_supported', "$destination_code_slugs[ $requested_destination_code ]", '$stay_destination_code', 'היעד שהוזן אינו מוחלף']) {
   if (!experiencePage.includes(marker)) failures.push(`Internal product maps can contradict the active destination without ${marker}.`);
 }
@@ -1463,7 +1466,7 @@ if (!existsSync(heroQueuePath)) {
 }
 
 // Theme 1.25.0 dive store: every dive reveals the location's services below
-// the globe with no new scroll traps. Theme 1.43.3 replaced the illustration
+// the globe with no new scroll traps. Theme 1.44.1 replaced the illustration
 // footnote: amounts appear only from live supplier layers, so the panel carries
 // no footnote at all. These checks extend the 1.24.x contract.
 for (const marker of [

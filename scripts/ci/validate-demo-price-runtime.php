@@ -1,6 +1,6 @@
 <?php
 /**
- * Demo price guard, rendered (theme 1.43.3).
+ * Demo price guard, rendered (theme 1.44.1).
  *
  * Renders the real front-page.php and page-map.php with a stub WordPress, the
  * real inc/prices.php, the real assets/data/discovery-demo.json and two cached
@@ -269,15 +269,19 @@ foreach ( array( 'homepage' => $home, 'map page' => $map ) as $page => $html ) {
 // ---------------------------------------------------------------------------
 // e. A record without a retrieval time names its provider and invents no date.
 // ---------------------------------------------------------------------------
-$timeless = $budapest;
-unset( $timeless['fetched_at'] );
-$timeless_attributes = tra_vel_v2_found_price_pin_attributes( $timeless );
-check( false !== strpos( $timeless_attributes, 'data-found-provider="Aviasales"' ), 'A fare without a retrieval time must still name its provider.' );
-check( 0 === preg_match( '/\d{1,2}\.\d{1,2}\.\d{4}/', $timeless_attributes ), 'A fare without a retrieval time must not show any date.' );
-$foreign = $budapest;
-$foreign['deep_link'] = 'https://example.com/search/TLV1201BUD1901';
-check( '' === tra_vel_v2_found_price_provider( $foreign ), 'A record whose link is not on the Aviasales origin must name no provider.' );
-check( '' === tra_vel_v2_found_price_pin_attributes( null ), 'No fare means no pin attributes.' );
+$helpers_present = function_exists( 'tra_vel_v2_found_price_pin_attributes' ) && function_exists( 'tra_vel_v2_found_price_provider' );
+check( $helpers_present, 'inc/prices.php must provide the provider and found-on pin attributes.' );
+if ( $helpers_present ) {
+	$timeless = $budapest;
+	unset( $timeless['fetched_at'] );
+	$timeless_attributes = tra_vel_v2_found_price_pin_attributes( $timeless );
+	check( false !== strpos( $timeless_attributes, 'data-found-provider="Aviasales"' ), 'A fare without a retrieval time must still name its provider.' );
+	check( 0 === preg_match( '/\d{1,2}\.\d{1,2}\.\d{4}/', $timeless_attributes ), 'A fare without a retrieval time must not show any date.' );
+	$foreign              = $budapest;
+	$foreign['deep_link'] = 'https://example.com/search/TLV1201BUD1901';
+	check( '' === tra_vel_v2_found_price_provider( $foreign ), 'A record whose link is not on the Aviasales origin must name no provider.' );
+	check( '' === tra_vel_v2_found_price_pin_attributes( null ), 'No fare means no pin attributes.' );
+}
 
 if ( $test_failures ) {
 	echo "Tra-Vel demo price runtime validation failed:\n";
